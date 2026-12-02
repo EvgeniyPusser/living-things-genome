@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living House · Cloud DNA</title>
+<link rel="stylesheet" href="house.css">
+<script src="js/cloudDNA.js" defer></script>
+<script src="js/house-preferences.js" defer></script>
+<script src="js/house.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">◈ <strong>LIVING THINGS</strong><span> / Living House</span></a><div class="header-right"><button id="language-toggle" class="secondary" type="button">EN</button><button id="theme-toggle" class="secondary" type="button">☾ Тёмная</button><span class="version">CLOUD DNA · 0.7</span></div></header>
+<main>
+<div class="intro"><div><div class="eyebrow">АРХИТЕКТУРА КАК ЖИВАЯ СИСТЕМА</div><h1>Дом начинается<br>с возможностей<span>.</span></h1><p>Геном задаёт пространство решений. Воплощение связывает их в одну структуру — и начинает историю дома.</p></div><div class="identity"><span class="status" id="status">● Пространство возможностей</span><code id="dna-id"></code><button id="new" class="secondary">↻ Новый геном</button></div></div>
+<div class="workspace">
+<aside class="panel"><div class="panel-heading"><span class="number">01</span><h2>Основной геном</h2></div><p class="muted">Настройте характер будущего дома.</p><div id="traits"></div><button id="embody" class="primary">Воплотить дом <span>↗</span></button><p id="control-note" class="small muted">После воплощения параметры фиксируются. Новый геном начинает новую историю.</p></aside>
+<section class="panel plan-panel"><div class="panel-heading"><span class="number">02</span><h2>Пространственная организация</h2><span class="tag" id="plan-tag">ПОТЕНЦИАЛ</span></div><div class="plan-meta"><span id="plan-caption">Один из возможных вариантов</span><span>СЕВЕР ↑</span></div><div id="plan" class="plan" aria-label="Концептуальная схема помещений"></div><div class="plan-footer"><span><i></i> Жилые пространства</span><span><i class="service"></i> Служебные зоны</span><span>Схема · без масштаба</span></div><div class="metrics" id="metrics"></div><p class="small muted">Концептуальная визуализация генома; геометрия, проходы и строительные нормы не рассчитываются.</p></section>
+</div>
+<section class="modules-section"><div class="section-title"><h2>Взаимосвязанные возможности</h2><span class="muted">Модули одного организма</span></div><div id="modules" class="modules"></div></section>
+<div class="bottom-grid"><section class="panel"><div class="panel-heading"><span class="number">03</span><h2>Иерархия осознания</h2></div><p class="muted">Дом существует в контексте большего целого.</p><div id="hierarchy"></div></section><section class="panel"><div class="panel-heading"><span class="number">04</span><h2>Накопленный опыт</h2><span id="event-count" class="tag">0 СОБЫТИЙ</span></div><div id="experience" aria-live="polite"></div></section></div>
+<footer><span>LIVING HOUSE / Облако возможностей → воплощение → опыт</span><span>Экспериментальная модель · v0.7</span></footer>
+</main>
+</body>
+</html>

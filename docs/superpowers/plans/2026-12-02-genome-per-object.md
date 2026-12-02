@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** перенести геном A58 из корня в `a58/`, а на главной поставить переадресацию на `a58/`.
+**Goal:** перенести геном A58 из корня в `roads/a58/` (поправка: папки по типу объекта), Cloud DNA 0.7 — в `houses/living-house/`, а на главной поставить переадресацию на `a58/`.
 
 **Architecture:** только перенос файлов через `git mv`, код не меняется. В корне остаются `index.html` (переадресация), `CNAME`, общий `README.md` и `docs/`.
 

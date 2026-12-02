@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Things — Genome of A58 (Cloud DNA)</title>
+<style>
+  :root { --bg:#101216; --panel:#171a20; --line:#2a2f38; --text:#e4e6ea; --muted:#8f96a3;
+    --data:#58ba6c; --norm:#7fb2ff; --fitted:#b48cff; --chosen:#e0b45c; --unknown:#e06464;
+    --s0:#8f96a3; --s1:#58ba6c; --s2:#e0b45c; --s3:#7fb2ff; }
+  [data-theme="light"] { --bg:#f6f5f1; --panel:#fff; --line:#dcd9d1; --text:#1d1f23; --muted:#646a74;
+    --data:#2f8f46; --norm:#2b6fd6; --fitted:#7a4cc2; --chosen:#a8741a; --unknown:#c03b3b;
+    --s0:#646a74; --s1:#2f8f46; --s2:#a8741a; --s3:#2b6fd6; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; padding:10px 24px; flex-wrap:wrap; }
+  header b { flex:1; }
+  button, select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  button.primary { background:#2c5a38; border-color:#3b7a4b; color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.on { border-color:var(--text); }
+  main { max-width:1100px; margin:0 auto; padding:20px 24px 40px; }
+  h1 { font-size:30px; margin:6px 0 4px; } h2 { font-size:21px; margin:0 0 8px; } h3 { font-size:16px; margin:14px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  section { border-top:1px solid var(--line); padding:24px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:860px){ .grid2{grid-template-columns:1fr;} }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; }
+  .mono { font:12.5px ui-monospace,Consolas,monospace; }
+  .muted, .note { color:var(--muted); } .note { font-size:13px; }
+  .st { display:inline-block; font-size:11px; padding:0 6px; border-radius:3px; border:1px solid; white-space:nowrap; }
+  .st.data{color:var(--data);border-color:var(--data)} .st.norm{color:var(--norm);border-color:var(--norm)}
+  .st.fitted{color:var(--fitted);border-color:var(--fitted)} .st.chosen{color:var(--chosen);border-color:var(--chosen)}
+  .st.unknown{color:var(--unknown);border-color:var(--unknown)}
+  .bars { display:flex; height:22px; border-radius:4px; overflow:hidden; margin:8px 0; }
+  .bars div { height:100%; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+  .exp { max-height:260px; overflow:auto; font:12.5px/1.6 ui-monospace,Consolas,monospace; }
+  .exp div { border-bottom:1px solid var(--line); padding:2px 0; }
+  canvas { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:6px 0; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .big { font-size:20px; font-weight:600; }
+  .hier { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .hier span { border:1px solid var(--line); border-radius:5px; padding:4px 10px; background:var(--panel); }
+  .gm-row { display:grid; grid-template-columns:190px 1fr; gap:10px; align-items:center; margin:3px 0; }
+  .gm-name { font-size:12.5px; color:var(--muted); text-align:right; line-height:1.2; }
+  .gm-strip { display:flex; gap:10px 2px; flex-wrap:wrap; padding-top:8px; }
+  #geneCard a { color:var(--norm); }
+  .gm-band { position:relative; width:14px; height:26px; border-radius:3px; cursor:pointer; opacity:.85; }
+  .gm-band:hover, .gm-band.sel { opacity:1; outline:2px solid var(--text); outline-offset:1px; }
+  .gm-band.model::after { content:""; position:absolute; left:4px; top:-7px; width:6px; height:6px; border-radius:50%; background:var(--text); }
+  .gauge { height:10px; background:var(--line); border-radius:5px; overflow:hidden; } .gauge div { height:100%; }
+</style>
+</head>
+<body>
+<header>
+  <b>Living Things · Cloud DNA</b>
+  <button id="langBtn"></button><button id="themeBtn"></button>
+</header>
+<main>
+  <h1 data-t="title"></h1>
+  <p class="sub" data-t="subtitle"></p>
+
+  <!-- ================= Геном: создать и воплотить ================= -->
+  <section>
+    <h2 data-t="genomeH"></h2>
+    <div class="controls">
+      <button class="primary" id="createBtn" data-t="create"></button>
+      <button id="embodyBtn" disabled data-t="embody"></button>
+      <label class="muted"><span data-t="laneL"></span> <select id="laneSel"></select></label>
+      <label class="muted"><span data-t="fateL"></span> <select id="fateSel"></select></label>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <table id="passport"></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0" data-t="stateH"></h3>
+        <div class="note" data-t="stateNote"></div>
+        <div id="state"></div>
+      </div>
+    </div>
+    <h3 data-t="hierH"></h3>
+    <div class="hier" id="hier"></div>
+    <h3 data-t="expH"></h3>
+    <div class="card exp" id="exp"></div>
+  </section>
+
+  <!-- ================= Карта генома ================= -->
+  <section>
+    <h2 data-t="mapGH"></h2>
+    <p class="note" data-t="mapGNote"></p>
+    <div class="legend" id="gmLegend"></div>
+    <div class="grid2" style="grid-template-columns:3fr 2fr">
+      <div class="card" id="genomeMap"></div>
+      <div class="card" id="geneCard"></div>
+    </div>
+  </section>
+
+  <!-- ================= База генов ================= -->
+  <section>
+    <h2 data-t="dbH"></h2>
+    <div class="bars" id="statusBar"></div>
+    <div class="legend" id="statusLegend"></div>
+    <div class="controls">
+      <select id="famSel"></select><select id="stSel"></select>
+      <label class="muted"><input type="checkbox" id="modelOnly"> <span data-t="modelOnly"></span></label>
+    </div>
+    <div class="card" style="max-height:520px;overflow:auto"><table id="genes"></table></div>
+    <p class="note" id="srcNote"></p>
+  </section>
+
+  <!-- ================= Судьбы ================= -->
+  <section>
+    <h2 data-t="fatesH"></h2>
+    <p class="note" data-t="fatesNote"></p>
+    <div class="legend" id="fateLegend"></div>
+    <div class="grid2">
+      <div><canvas id="chartR" width="520" height="280"></canvas><p class="note" data-t="chartRNote"></p></div>
+      <div><canvas id="chartL" width="520" height="280"></canvas><p class="note" data-t="chartLNote"></p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><table id="fateTable"></table></div>
+    <h3 data-t="mapH"></h3>
+    <canvas id="mapCanvas" width="1000" height="90"></canvas>
+    <p class="note" data-t="mapNote"></p>
+  </section>
+
+  <!-- ================= Варианты ================= -->
+  <section>
+    <h2 data-t="varH"></h2>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0" data-t="steelH"></h3><table id="steelTable"></table><p class="note" data-t="steelNote"></p></div>
+      <div class="card"><h3 style="margin-top:0" data-t="ageH"></h3><table id="ageTable"></table><p class="note" data-t="ageNote"></p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0" data-t="tempH"></h3><table id="tempTable"></table></div>
+  </section>
+
+  <!-- ================= Погода и сталь ================= -->
+  <section>
+    <h2 data-t="moreH"></h2>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0" data-t="weatherH"></h3><table id="weatherTable"></table><p class="note" data-t="weatherNote"></p></div>
+      <div class="card"><h3 style="margin-top:0" data-t="steelModeH"></h3><table id="steelModeTable"></table><p class="note" data-t="steelModeNote"></p></div>
+    </div>
+  </section>
+
+  <!-- ================= Сеть и страна ================= -->
+  <section>
+    <h2 data-t="netH"></h2>
+    <p class="note" data-t="netNote"></p>
+    <div class="controls" id="netButtons"></div>
+    <canvas id="netChart" width="1000" height="220"></canvas>
+    <p class="note" id="netCaption"></p>
+    <h3 data-t="nlH"></h3>
+    <div class="card"><table id="nlTable"></table></div>
+    <p class="note" id="nlNote"></p>
+  </section>
+
+  <p class="note" data-t="foot"></p>
+</main>
+
+<script src="data.js"></script>
+<script>
+"use strict";
+const D = window.A58, $ = (id) => document.getElementById(id), root = document.documentElement;
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lt-lang") || "en";
+let theme = localStorage.getItem("lt-theme") || "dark";
+const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+const ru = () => lang === "ru";
+const L = (o) => (o && typeof o === "object" ? o[lang] : o);
+
+const T = {
+  title: ["Genome of the A58 self-healing asphalt section", "Геном самозаживляющегося участка A58"],
+  subtitle: ["Cloud DNA built from real sources: Liu's thesis (TU Delft), Rijkswaterstaat norms and reports. Every gene shows where its number comes from.", "Cloud DNA, построенный из реальных источников: диссертация Лю (TU Delft), нормы и отчёты Rijkswaterstaat. У каждого гена видно, откуда число."],
+  genomeH: ["Genome and embodiment", "Геном и воплощение"],
+  create: ["Create genome from passport", "Создать геном из паспорта"],
+  embody: ["Embody (activate fate)", "Воплотить (активировать судьбу)"],
+  laneL: ["Lane", "Полоса"], fateL: ["Fate", "Судьба"],
+  stateH: ["State of the individual (fate)", "Состояние особи (судьба)"],
+  stateNote: ["Core genes do not change. Fate changes only the state of the cells.", "Гены core не меняются. Судьба меняет только состояние клеток."],
+  hierH: ["Hierarchy", "Иерархия"],
+  expH: ["Accumulated experience — every event, nothing is dropped", "Накопленный опыт — все события, без отбора"],
+  dbH: ["Gene base", "База генов"],
+  mapGH: ["Genome map", "Карта генома"],
+  mapGNote: ["Each band is one gene; rows are gene families, like chromosomes. Colour shows where the number comes from; a dot above means the gene takes part in the life model. Click a band to open the gene.", "Каждая полоска — один ген; строки — семейства генов, как хромосомы. Цвет — откуда число; точка сверху — ген участвует в модели жизни. Нажмите на полоску, чтобы открыть ген."],
+  modelOnly: ["only genes used in the life model", "только гены, участвующие в модели жизни"],
+  fatesH: ["Four fates of the real section (steel 4 %, 85 °C)", "Четыре судьбы реального участка (сталь 4 %, 85 °C)"],
+  fatesNote: ["Same genome and same inner chaos; only the rule for when to heat differs. S3 needs crack sensors that A58 does not have.", "Тот же геном и тот же внутренний хаос; отличается только правило, когда греть. S3 требует датчиков трещин, которых у A58 нет."],
+  chartRNote: ["Right lane: stone loss over years. Dashed — resurfacing.", "Правая полоса: потеря камней по годам. Пунктир — перекладка."],
+  chartLNote: ["Left lane: stone loss over years.", "Левая полоса: потеря камней по годам."],
+  mapH: ["Inner chaos: 400 cells of 1 m at the end of life (right lane, S1)", "Внутренний хаос: 400 клеток по 1 м в конце жизни (правая полоса, S1)"],
+  mapNote: ["Each column is one metre of the lane; darker red — more stones lost. One genome, different places age differently.", "Каждый столбик — один метр полосы; темнее красный — больше потеряно камней. Один геном, а места стареют по-разному."],
+  varH: ["Variants of the genome", "Варианты генома"],
+  steelH: ["Steel: 0 % / 4 % (embodied) / 8 % (planned) — layer life, years", "Сталь: 0 % / 4 % (воплощено) / 8 % (задумано) — срок слоя, лет"],
+  steelNote: ["The steel effect is small here because how particle-loss resistance (Cantabro) turns into years on the road is not known — an open question.", "Влияние стали здесь мало, потому что неизвестно, как стойкость к выкрашиванию (Cantabro) переходит в годы на дороге — открытый вопрос."],
+  ageH: ["Share of damage from ageing (gene M.13, chosen) — years", "Доля повреждения от старения (ген M.13, выбрано) — лет"],
+  ageNote: ["Heating heals micro-damage but not ageing. The authors' claim “+50–100 %” fits a share of about 0.33 or less.", "Прогрев лечит микроповреждения, но не старение. Утверждению авторов «+50–100 %» соответствует доля около 0,33 и меньше."],
+  tempH: ["Heating temperature for fate S3 — years", "Температура прогрева для судьбы S3 — лет"],
+  moreH: ["Weather and two readings of steel", "Погода и два толкования стали"],
+  weatherH: ["Heating any month vs only May–September (gene M.14) — years / heatings", "Греть в любой месяц или только в мае–сентябре (ген M.14) — лет / прогревов"],
+  weatherNote: ["Liu: heat on a calm, warm, sunny day; the surface cools from 85 to 12 °C in one hour. In the model, heating is allowed only in May–September.", "Лю: греть в безветренный тёплый солнечный день; поверхность остывает с 85 до 12 °C за час. В модели прогрев разрешён только в мае–сентябре."],
+  steelModeH: ["Two readings of steel — layer life, years (right / left)", "Два толкования стали — срок слоя, лет (правая / левая)"],
+  steelModeNote: ["(a) steel only slows stone loss (Cantabro). (b) steel also moves the onset of ravelling: cores with steel deform 42.1 % more before failure (gene 4F.7). Which is right can be told only by inspections of A58 next to plain ZOAB.", "(а) сталь только замедляет потерю камней (Cantabro). (б) сталь ещё и отодвигает начало выкрашивания: керны со сталью растягиваются до разрушения на 42,1 % больше (ген 4F.7). Какое верно, покажут только осмотры A58 рядом с обычным ZOAB."],
+  netH: ["Network: 100 sections of the right lane over 50 years", "Сеть: 100 участков правой полосы за 50 лет"],
+  netNote: ["Each section has its own inner chaos. Built in the same year, they all need resurfacing almost at once — a wave of works (Overall Picture §10). Built over 10 years, the wave is spread out.", "У каждого участка свой внутренний хаос. Уложенные в один год, почти все требуют перекладки одновременно — волна работ («ОБЩАЯ КАРТИНА» §10). Уложенные за 10 лет — волна растянута."],
+  nlH: ["Rough scale to the Netherlands — right lanes only", "Грубый масштаб на Нидерланды — только правые полосы"],
+  foot: ["Object created by TU Delft (E. Schlangen's group) with Heijmans-Breijn and Rijkswaterstaat. Compiled from open publications by Evgenii Bogomazov-Pusser; the authors have not reviewed it. Results are model outputs (run.py), not measurements.", "Объект создан TU Delft (группа Э. Схлангена) с Heijmans-Breijn и Rijkswaterstaat. Составлено по открытым публикациям Евгением Богомазовым-Пуссером; авторы не проверяли. Результаты — вывод модели (run.py), не измерения."],
+};
+const t = (k) => T[k][ru() ? 1 : 0];
+const STATUS = {
+  data: ["data", "данные"], norm: ["norm (not measured on A58)", "норма (не замер A58)"],
+  fitted: ["fitted", "подобрано"], chosen: ["chosen by us", "выбрано нами"], unknown: ["unknown", "неизвестно"],
+};
+const FATE_COL = { S0: "--s0", S1: "--s1", S2: "--s2", S3: "--s3" };
+const LANE_NAME = { right: ["right (heavy)", "правая (тяжёлая)"], left: ["left", "левая"] };
+
+let genome = null, embodied = false, playTimer = null, playIdx = 0, experience = [];
+
+function renderStatic() {
+  root.lang = lang; root.dataset.theme = theme;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
+  $("langBtn").textContent = ru() ? "English" : "Русский";
+  $("themeBtn").textContent = theme === "dark" ? (ru() ? "Светлая" : "Light") : (ru() ? "Тёмная" : "Dark");
+  $("laneSel").innerHTML = Object.entries(LANE_NAME).map(([k, v]) => `<option value="${k}">${v[ru() ? 1 : 0]}</option>`).join("");
+  $("fateSel").innerHTML = Object.entries(D.fates).map(([k, f]) => `<option value="${k}" ${k === "S3" ? "selected" : ""}>${k} · ${L(f.name)}</option>`).join("");
+  renderDb(); renderFates(); renderVariants(); renderGenome(); renderMore(); renderGenomeMap();
+}
+
+// ---------------- Геном: паспорт, состояние, иерархия, опыт ----------------
+function renderGenome() {
+  const s = D.summary;
+  const rows = genome ? [
+    [ru() ? "Объект" : "Object", ru() ? "Участок A58 у Флиссингена, 400 м, 11.12.2010" : "A58 section near Vlissingen, 400 m, 11 Dec 2010"],
+    [ru() ? "Генов в геноме" : "Genes in genome", `<b>${s.total}</b> (${ru() ? "из них в модели жизни" : "used in life model"}: ${s.in_model})`],
+    [ru() ? "Данные / норма / подобрано / выбрано / неизвестно" : "Data / norm / fitted / chosen / unknown",
+      ["data", "norm", "fitted", "chosen", "unknown"].map((k) => `<span class="st ${k}">${s.by_status[k] || 0}</span>`).join(" ")],
+    [ru() ? "Сталь: задумано / воплощено" : "Steel: planned / embodied", "8 % / <b>4 %</b> " + (ru() ? "(больше не смешивается на заводе)" : "(more would not mix in the plant)")],
+    [ru() ? "Воплощён" : "Embodied", embodied ? (ru() ? "да" : "yes") : (ru() ? "нет" : "no")],
+    [ru() ? "Судьба" : "Fate", embodied ? (ru() ? "активирована" : "activated") : (ru() ? "не активирована" : "not activated")],
+  ] : [[ru() ? "Геном" : "Genome", ru() ? "ещё не создан — нажмите «Создать геном из паспорта»" : "not created yet — press “Create genome from passport”"]];
+  $("passport").innerHTML = rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("");
+  renderState();
+  const levels = ru() ? ["клетка 1 м", "полоса", "участок 400 м", "автострада A58", "сеть автострад Rijkswaterstaat", "порты Зеландии, логистика", "планета (битум, CO₂)"]
+                      : ["cell 1 m", "lane", "section 400 m", "motorway A58", "Rijkswaterstaat motorway network", "Zeeland ports, logistics", "planet (bitumen, CO₂)"];
+  $("hier").innerHTML = levels.map((x) => `<span>${x}</span>`).join(" → ");
+  $("exp").innerHTML = experience.length ? experience.map((e) => `<div>${e}</div>`).join("") : `<span class="muted">${ru() ? "Опыта пока нет: судьба не активирована." : "No experience yet: fate is not activated."}</span>`;
+}
+
+function renderState() {
+  const lane = $("laneSel").value, fate = D.fates[$("fateSel").value].lanes[lane];
+  if (!embodied) { $("state").innerHTML = `<p class="muted">${ru() ? "До воплощения у генома нет судьбы." : "Before embodiment the genome has no fate."}</p>`; return; }
+  const p = fate.curve[Math.min(playIdx, fate.curve.length - 1)] || [0, 0, 0];
+  const g = (v, c) => `<div class="gauge"><div style="width:${Math.min(100, v * 100)}%;background:var(${c})"></div></div>`;
+  $("state").innerHTML = `<p><span class="big">${p[0].toFixed(1)}</span> ${ru() ? "лет" : "years"}</p>
+    <p>${ru() ? "Потеря жёсткости мастики" : "Mastic stiffness loss"}: <b>${(p[1] * 100).toFixed(0)} %</b></p>${g(p[1], "--chosen")}
+    <p>${ru() ? "Потеря камней (выкрашивание)" : "Stone loss (ravelling)"}: <b>${(p[2] * 100).toFixed(1)} %</b> / ${(D.thresholds.resurfacing * 100).toFixed(0)} %</p>${g(p[2] / D.thresholds.resurfacing, "--unknown")}`;
+}
+
+$("createBtn").onclick = () => {
+  genome = true; embodied = false; experience = []; playIdx = 0; clearInterval(playTimer);
+  $("embodyBtn").disabled = false; renderGenome();
+};
+$("embodyBtn").onclick = () => {
+  embodied = true; $("embodyBtn").disabled = true; playIdx = 0;
+  const lane = $("laneSel").value, key = $("fateSel").value, fate = D.fates[key].lanes[lane];
+  experience = [ru() ? "0,0 г · воплощение: укладка 11.12.2010, сталь 4 %, судьба активирована" : "0.0 y · embodiment: laid 11 Dec 2010, steel 4 %, fate activated"];
+  const events = fate.history.map(([m, e]) => [m / 12, e]);
+  let ei = 0;
+  clearInterval(playTimer);
+  playTimer = setInterval(() => {
+    const p = fate.curve[playIdx];
+    if (!p) { clearInterval(playTimer); return; }
+    while (ei < events.length && events[ei][0] <= p[0]) {
+      const [y, e] = events[ei++];
+      const txt = e === "heating" ? (ru() ? "прогрев до 85 °C" : "heating to 85 °C") : (ru() ? "конец жизни слоя → перекладка" : "end of layer life → resurfacing");
+      experience.unshift(`${y.toFixed(1)} ${ru() ? "г" : "y"} · ${txt}`);
+    }
+    if (Math.floor(p[0]) > Math.floor((fate.curve[playIdx - 1] || [0])[0])) experience.unshift(`${Math.floor(p[0])} ${ru() ? "г · ещё одна зима" : "y · another winter"}`);
+    playIdx++; renderGenome();
+  }, 60);
+};
+["laneSel", "fateSel"].forEach((id) => $(id).addEventListener("change", () => { if (embodied) $("embodyBtn").disabled = false, embodied = false, experience = []; renderGenome(); }));
+
+// ---------------- Карта генома ----------------
+let selGene = "4.11";
+const ROLE = {
+  "4.10": ["Planned steel share: used in the steel variant (8 %).", "Задуманная доля стали: используется в варианте 8 %."],
+  "4.11": ["Embodied steel share: slows stone loss by the Cantabro ratio of the A58 cores.", "Воплощённая доля стали: замедляет потерю камней во столько раз, во сколько меньше потеря у кернов A58 в тесте Cantabro."],
+  "4F.1": ["Cantabro, plain fresh cores: numerator of the steel effect.", "Cantabro, обычные свежие керны: числитель влияния стали."],
+  "4F.2": ["Cantabro, steel fresh cores: 34.7 / 23.6 ≈ 1.47.", "Cantabro, свежие керны со сталью: 34,7 / 23,6 ≈ 1,47."],
+  "4F.3": ["Cantabro, plain aged cores.", "Cantabro, обычные состаренные керны."],
+  "4F.4": ["Cantabro, steel aged cores: 37.7 / 27.5 ≈ 1.37 after 5 years.", "Cantabro, состаренные со сталью: 37,7 / 27,5 ≈ 1,37 через 5 лет."],
+  "4F.10": ["Aged fatigue line: with the fresh line gives the ageing factor 2.87.", "Усталость состаренных кернов: вместе со свежими даёт множитель старения 2,87."],
+  "4F.11": ["Steel does not change fatigue: damage grows the same with and without steel.", "Сталь не меняет усталость: повреждение растёт одинаково со сталью и без."],
+  "4L.3": ["Lab Cantabro with 8 % steel: used for the 8 % variant (14.84 / 8.01 ≈ 1.85).", "Лабораторный Cantabro при 8 %: для варианта 8 % (14,84 / 8,01 ≈ 1,85)."],
+  "6.6": ["Section length: 400 cells of 1 m per lane.", "Длина участка: 400 клеток по 1 м в каждой полосе."],
+  "8.1": ["Calibration target: plain ZOAB in the right lane lives 11 years.", "Цель калибровки: обычный ZOAB в правой полосе живёт 11 лет."],
+  "8.2": ["Calibration target: left lane 17 years.", "Цель калибровки: левая полоса 17 лет."],
+  "10.1": ["No sensors on A58: fate S3 is a 'what if'.", "Датчиков на A58 нет: судьба S3 — это «что было бы»."],
+  "11.5": ["Heating speed at 10 mm: time per point.", "Скорость нагрева при 10 мм: время на одну точку."],
+  "11.6": ["190 s per point → ~21 h to heat a 400 m lane.", "190 с на точку → ~21 ч на прогрев полосы 400 м."],
+  "11.7": ["Newer device 2.5 °C/s → ~3 h per lane.", "Новое устройство 2,5 °C/с → ~3 ч на полосу."],
+  "11H.1": ["Optimal temperature: healing factor 1.0.", "Оптимальная температура: множитель заживления 1,0."],
+  "11H.4": ["Zone 1: heating adds nothing — the asphalt heals itself.", "Зона 1: прогрев ничего не добавляет — асфальт лечит себя сам."],
+  "11H.5": ["Zone 2: full recovery; also the trigger of fate S3.", "Зона 2: полное восстановление; это же порог судьбы S3."],
+  "11H.6": ["Zone 3: only partial recovery.", "Зона 3: только частичное восстановление."],
+  "11H.10": ["+44.8 % life after 91 % used → half of the damage healed late.", "+44,8 % жизни после 91 % израсходованной → поздно лечится половина."],
+  "13.1": ["240 h at 85 °C = 5 years: the time point of the ageing factor.", "240 ч при 85 °C = 5 лет: точка времени для множителя старения."],
+  "13.2": ["Ageing lowers healing by only 3 % per 5 years.", "Старение снижает заживление всего на 3 % за 5 лет."],
+  "4F.4": ["Cantabro, aged steel cores: the ratio that counts when stones start to fall (after ~9 years).", "Cantabro, состаренные керны со сталью: именно это отношение действует, когда начинают вылетать камни (после ~9 лет)."],
+  "M.3": ["Chosen onset of ravelling. The slider shows the conclusion barely depends on it (after recalibration to 11 years).", "Выбранный порог начала выкрашивания. Ползунок показывает: вывод от него почти не зависит (после перекалибровки на 11 лет)."],
+  "M.5": ["Chosen resurfacing threshold — barely matters after recalibration.", "Выбранный порог перекладки — после перекалибровки почти не влияет."],
+  "M.8": ["Chosen spread of compaction between cells (inner chaos).", "Выбранный разброс уплотнения между клетками (внутренний хаос)."],
+  "M.12": ["Sensors: minimal interval between heatings.", "Датчики: минимальный интервал между прогревами."],
+  "M.13": ["Share of damage from ageing that heating cannot heal. Chosen 0.5; see the table with 0.33 and 0.67.", "Доля повреждения от старения, её прогрев не лечит. Выбрано 0,5; см. таблицу с 0,33 и 0,67."],
+};
+const STATUS_COLOR = { data: "--data", norm: "--norm", fitted: "--fitted", chosen: "--chosen", unknown: "--unknown" };
+function renderGenomeMap() {
+  $("gmLegend").innerHTML = Object.keys(STATUS_COLOR).map((k) => `<span><span class="sw" style="background:var(${STATUS_COLOR[k]})"></span>${STATUS[k][ru() ? 1 : 0]}</span>`).join("") +
+    `<span>● ${ru() ? "в модели жизни" : "in life model"}</span>`;
+  $("genomeMap").innerHTML = Object.entries(D.families).map(([fam, names]) => {
+    const genes = D.genes.filter((g) => g.family === fam);
+    return `<div class="gm-row"><div class="gm-name">${names[ru() ? 0 : 1]} · ${genes.length}</div><div class="gm-strip">` +
+      genes.map((g) => `<div class="gm-band${g.model ? " model" : ""}${g.id === selGene ? " sel" : ""}" data-id="${g.id}" title="${g.id} · ${(ru() ? g.ru : g.en).replace(/"/g, "'")}" style="background:var(${STATUS_COLOR[g.status]})"></div>`).join("") +
+      `</div></div>`;
+  }).join("");
+  $("genomeMap").querySelectorAll(".gm-band").forEach((b) => b.onclick = () => { selGene = b.dataset.id; renderGenomeMap(); });
+  const g = D.genes.find((x) => x.id === selGene);
+  const src = g.source ? D.sources[g.source] || g.source : "—";
+  const url = (src.match(/https?:\/\/\S+/) || [""])[0];
+  $("geneCard").innerHTML = `<div class="mono muted">${g.id} · ${D.families[g.family][ru() ? 0 : 1]}</div>
+    <h3 style="margin:4px 0 10px">${ru() ? g.ru : g.en}</h3>
+    <p class="big mono">${g.value === null ? "—" : g.value} <span class="muted" style="font-size:14px">${g.unit || ""}</span></p>
+    <p><span class="st ${g.status}">${STATUS[g.status][ru() ? 1 : 0]}</span>${g.model ? ` <span class="st data">● ${ru() ? "в модели жизни" : "in life model"}</span>` : ""}</p>
+    <p class="note"><b>${ru() ? "Источник" : "Source"}:</b> ${url ? `<a href="${url}" target="_blank" rel="noopener">${src.replace(url, "").replace(/ — $/, "")}</a>` : src}${g.where ? ` · ${g.where}` : ""}</p>
+    ${ROLE[g.id] ? `<p><b>${ru() ? "Что делает в модели" : "Role in the model"}:</b> ${ROLE[g.id][ru() ? 1 : 0]}</p>` : g.model ? "" : `<p class="note">${ru() ? "Описывает объект; в расчёт судьбы пока не входит." : "Describes the object; not yet used to compute fate."}</p>`}
+    <div id="sweepBox"></div>`;
+  renderSweep();
+}
+
+// Как один ген меняет судьбу: ползунок по значениям гена и кривые выкрашивания
+let sweepIdx = {};
+const SWEEP_LABEL = { "11H.1": ["heating temperature", "температура прогрева"] };
+function renderSweep() {
+  const sw = D.sweeps && D.sweeps[selGene], box = $("sweepBox");
+  if (!sw) {
+    box.innerHTML = D.genes.find((x) => x.id === selGene).model
+      ? `<p class="note">${ru() ? "Для этого гена ползунка пока нет. Ползунки есть у генов: " : "No slider for this gene yet. Sliders exist for genes: "}${Object.keys(D.sweeps).map((k) => `<a href="#" data-g="${k}">${k}</a>`).join(", ")}.</p>` : "";
+    box.querySelectorAll("a[data-g]").forEach((a) => a.onclick = (e) => { e.preventDefault(); selGene = a.dataset.g; renderGenomeMap(); });
+    return;
+  }
+  const gene = D.genes.find((x) => x.id === selGene);
+  const def = sw.values.findIndex((v) => Math.abs(v - (selGene === "11H.1" ? 85 : gene.value)) < 1e-9);
+  if (sweepIdx[selGene] === undefined) sweepIdx[selGene] = def >= 0 ? def : 0;
+  const i = sweepIdx[selGene], v = sw.values[i];
+  const label = SWEEP_LABEL[selGene] ? SWEEP_LABEL[selGene][ru() ? 1 : 0] : (ru() ? "значение гена" : "gene value");
+  box.innerHTML = `<h3>${ru() ? "Как этот ген меняет судьбу (правая полоса)" : "How this gene changes the fate (right lane)"}</h3>
+    <div class="row" style="display:flex;gap:10px;align-items:center"><span class="muted">${label}</span>
+      <input type="range" id="sweepRange" min="0" max="${sw.values.length - 1}" step="1" value="${i}" style="flex:1">
+      <b class="mono">${v} ${selGene === "11H.1" ? "°C" : gene.unit || ""}</b></div>
+    <canvas id="sweepChart" width="440" height="200"></canvas>
+    <p class="mono" style="margin:6px 0">${ru() ? "Срок слоя" : "Layer life"}: <span style="color:var(--s0)">S0 ${sw.S0.years[i]}</span> · <span style="color:var(--s3)">S3 ${sw.S3.years[i]}</span> ${ru() ? "лет" : "years"}</p>
+    <table><tr><th>${label}</th>${sw.values.map((x, k) => `<th class="mono" style="${k === i ? "color:var(--text)" : ""}">${x}</th>`).join("")}</tr>
+      <tr><td>S0 · ${ru() ? "без прогрева" : "never heat"}</td>${sw.S0.years.map((y) => `<td class="mono">${y}</td>`).join("")}</tr>
+      <tr><td>S3 · ${ru() ? "по датчикам" : "by sensors"}</td>${sw.S3.years.map((y) => `<td class="mono">${y}</td>`).join("")}</tr></table>
+    <p class="note">${gene.status === "data" ? (ru() ? "Это данные: ползунок показывает, что было бы при другом значении (например, при ошибке измерения)." : "This is data: the slider shows what another value would mean (e.g. measurement error).") : (ru() ? "Это выбранное или подобранное число: ползунок показывает, насколько от него зависит вывод." : "This number is chosen or fitted: the slider shows how much the conclusion depends on it.")}</p>`;
+  $("sweepRange").oninput = (e) => { sweepIdx[selGene] = +e.target.value; renderSweep(); };
+  const cv = $("sweepChart"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height, Lp = 36, B = 22;
+  const xMax = 30, yMax = 0.25, X = (x) => Lp + x / xMax * (W - Lp - 6), Y = (y) => H - B - Math.min(y, yMax) / yMax * (H - B - 6);
+  ctx.clearRect(0, 0, W, H); ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "11px system-ui";
+  ctx.beginPath(); ctx.moveTo(Lp, 6); ctx.lineTo(Lp, H - B); ctx.lineTo(W - 6, H - B); ctx.stroke();
+  for (let x = 0; x <= xMax; x += 5) ctx.fillText(String(x), X(x) - 5, H - 7);
+  [0, 0.1, 0.2].forEach((y) => ctx.fillText((y * 100) + "%", 2, Y(y) + 4));
+  ctx.setLineDash([4, 4]); ctx.strokeStyle = css("--unknown"); ctx.beginPath(); ctx.moveTo(X(0), Y(D.thresholds.resurfacing)); ctx.lineTo(X(xMax), Y(D.thresholds.resurfacing)); ctx.stroke(); ctx.setLineDash([]);
+  [["S0", "--s0"], ["S3", "--s3"]].forEach(([k, col]) => {
+    sw[k].curves.forEach((curve, j) => {
+      ctx.strokeStyle = css(col); ctx.globalAlpha = j === i ? 1 : 0.18; ctx.lineWidth = j === i ? 2.2 : 1; ctx.beginPath();
+      curve.forEach((p, n) => { const x = X(Math.min(p[0], xMax)), y = Y(p[1]); n ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+      ctx.stroke();
+    });
+  });
+  ctx.globalAlpha = 1; ctx.lineWidth = 1;
+}
+
+// ---------------- База генов ----------------
+function renderDb() {
+  const s = D.summary, order = ["data", "norm", "fitted", "chosen", "unknown"];
+  $("statusBar").innerHTML = order.map((k) => `<div style="width:${(s.by_status[k] || 0) / s.total * 100}%;background:var(--${k})"></div>`).join("");
+  $("statusLegend").innerHTML = order.map((k) => `<span><span class="sw" style="background:var(--${k})"></span>${STATUS[k][ru() ? 1 : 0]}: ${s.by_status[k] || 0}</span>`).join("") +
+    `<span>${ru() ? "всего" : "total"}: <b>${s.total}</b> · ${ru() ? "в модели" : "in model"}: <b>${s.in_model}</b></span>`;
+  const fam = $("famSel").value || "", st = $("stSel").value || "";
+  $("famSel").innerHTML = `<option value="">${ru() ? "все семейства" : "all families"}</option>` +
+    Object.entries(D.families).map(([k, v]) => `<option value="${k}" ${k === fam ? "selected" : ""}>${v[ru() ? 0 : 1]}</option>`).join("");
+  $("stSel").innerHTML = `<option value="">${ru() ? "все статусы" : "all statuses"}</option>` +
+    order.map((k) => `<option value="${k}" ${k === st ? "selected" : ""}>${STATUS[k][ru() ? 1 : 0]}</option>`).join("");
+  const only = $("modelOnly").checked;
+  const rows = D.genes.filter((g) => (!fam || g.family === fam) && (!st || g.status === st) && (!only || g.model));
+  $("genes").innerHTML = `<tr><th></th><th>${ru() ? "Ген" : "Gene"}</th><th>${ru() ? "Значение" : "Value"}</th><th>${ru() ? "Статус" : "Status"}</th><th>${ru() ? "Источник" : "Source"}</th><th>${ru() ? "Модель" : "Model"}</th></tr>` +
+    rows.map((g) => `<tr><td class="mono">${g.id}</td><td>${ru() ? g.ru : g.en}</td><td class="mono">${g.value === null ? "—" : g.value} ${g.unit || ""}</td>` +
+      `<td><span class="st ${g.status}">${STATUS[g.status][ru() ? 1 : 0]}</span></td><td class="mono">${g.source ? g.source + (g.where ? ", " + g.where : "") : "—"}</td><td>${g.model ? "●" : ""}</td></tr>`).join("");
+  $("srcNote").innerHTML = (ru() ? "<b>Источники:</b> " : "<b>Sources:</b> ") + Object.entries(D.sources).map(([k, v]) => `<b>${k}</b> — ${v}`).join("<br>");
+}
+["famSel", "stSel", "modelOnly"].forEach((id) => $(id).addEventListener("change", renderDb));
+
+// ---------------- Судьбы ----------------
+function chart(id, lane) {
+  const cv = $(id), ctx = cv.getContext("2d"), W = cv.width, H = cv.height, Lp = 44, B = 28, Tp = 10, R = 10;
+  const xMax = 40, yMax = 0.25;
+  ctx.clearRect(0, 0, W, H); ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "12px system-ui";
+  ctx.beginPath(); ctx.moveTo(Lp, Tp); ctx.lineTo(Lp, H - B); ctx.lineTo(W - R, H - B); ctx.stroke();
+  const X = (x) => Lp + x / xMax * (W - Lp - R), Y = (y) => H - B - y / yMax * (H - B - Tp);
+  for (let x = 0; x <= xMax; x += 5) ctx.fillText(String(x), X(x) - 6, H - 10);
+  for (let k = 0; k <= 5; k++) ctx.fillText((yMax * k / 5 * 100).toFixed(0) + "%", 4, Y(yMax * k / 5) + 4);
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = css("--unknown"); ctx.beginPath(); ctx.moveTo(X(0), Y(D.thresholds.resurfacing)); ctx.lineTo(X(xMax), Y(D.thresholds.resurfacing)); ctx.stroke(); ctx.setLineDash([]);
+  Object.entries(D.fates).forEach(([k, f]) => {
+    ctx.strokeStyle = css(FATE_COL[k]); ctx.lineWidth = 2; ctx.beginPath();
+    f.lanes[lane].curve.forEach((p, i) => { const x = X(Math.min(p[0], xMax)), y = Y(Math.min(p[2], yMax)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.stroke(); ctx.lineWidth = 1;
+  });
+}
+function renderFates() {
+  $("fateLegend").innerHTML = Object.entries(D.fates).map(([k, f]) => `<span><span class="sw" style="background:var(${FATE_COL[k]})"></span>${k} · ${L(f.name)}</span>`).join("");
+  chart("chartR", "right"); chart("chartL", "left");
+  const h = ru() ? ["Судьба", "Полоса", "Срок слоя, лет", "Прогревов", "50 лет: перекладок", "50 лет: прогревов", "Закрытие на прогревы за 50 лет: старая / новая машина, ч"]
+                 : ["Fate", "Lane", "Layer life, years", "Heatings", "50 y: resurfacings", "50 y: heatings", "Closure for heatings over 50 y: old / new machine, h"];
+  let rows = "";
+  Object.entries(D.fates).forEach(([k, f]) => Object.entries(f.lanes).forEach(([lane, v]) => {
+    rows += `<tr><td><span class="sw" style="background:var(${FATE_COL[k]})"></span>${k} · ${L(f.name)}</td><td>${LANE_NAME[lane][ru() ? 1 : 0]}</td><td class="big">${v.years}</td><td>${v.heatings}</td><td>${v.over50.resurfacings}</td><td>${v.over50.heatings}</td><td>${v.closure.heating_old_h} / ${v.closure.heating_new_h}</td></tr>`;
+  }));
+  $("fateTable").innerHTML = `<tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr>` + rows;
+  // Карта клеток
+  const map = D.fates.S1.lanes.right.stones_map, cv = $("mapCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const max = Math.max(...map);
+  map.forEach((v, i) => { const s = v / max; ctx.fillStyle = `rgba(224,100,100,${0.12 + 0.88 * s})`; ctx.fillRect(i / map.length * W, 0, W / map.length + 0.5, H); });
+}
+
+// ---------------- Варианты ----------------
+function laneCells(o) { return `${o.right} / ${o.left}`; }
+function renderVariants() {
+  const fk = Object.keys(D.fates), head = `<tr><th></th>${fk.map((k) => `<th>${k}</th>`).join("")}</tr>`;
+  const note = ru() ? "правая / левая" : "right / left";
+  $("steelTable").innerHTML = head + Object.entries(D.steel_table).map(([s, row]) =>
+    `<tr><td>${s} %${s === "4" ? (ru() ? " (A58)" : " (A58)") : ""}</td>${fk.map((k) => `<td class="mono">${laneCells(row[k])}</td>`).join("")}</tr>`).join("") + `<tr><td colspan="5" class="note">${note}</td></tr>`;
+  $("ageTable").innerHTML = head + Object.entries(D.ageing_table).map(([s, row]) =>
+    `<tr><td>${s}${s === "0.5" ? (ru() ? " (в модели)" : " (in model)") : ""}</td>${fk.map((k) => `<td class="mono">${laneCells(row[k])}</td>`).join("")}</tr>`).join("") + `<tr><td colspan="5" class="note">${note}</td></tr>`;
+  $("tempTable").innerHTML = `<tr><th>°C</th><th>${note}</th></tr>` + Object.entries(D.temp_table).map(([tc, o]) => `<tr><td>${tc}</td><td class="mono">${laneCells(o)}</td></tr>`).join("");
+}
+
+// ---------------- Погода, сталь, сеть, страна ----------------
+let netKey = "S1", netCase = "same_year";
+function renderMore() {
+  const fk = Object.keys(D.fates);
+  const W = D.weather_table;
+  $("weatherTable").innerHTML = `<tr><th></th><th>${ru() ? "любой месяц" : "any month"}</th><th>${ru() ? "май–сентябрь" : "May–Sep"}</th></tr>` +
+    fk.map((k) => ["right", "left"].map((lane) => `<tr><td>${k} · ${LANE_NAME[lane][ru() ? 1 : 0]}</td><td class="mono">${W.any[k][lane][0]} / ${W.any[k][lane][1]}</td><td class="mono">${W.warm[k][lane][0]} / ${W.warm[k][lane][1]}</td></tr>`).join("")).join("");
+  const M = D.steel_mode_table;
+  $("steelModeTable").innerHTML = `<tr><th>${ru() ? "Сталь" : "Steel"}</th><th>(а) S0</th><th>(а) S3</th><th>(б) S0</th><th>(б) S3</th></tr>` +
+    Object.keys(M.a).map((st) => `<tr><td>${st} %</td>${["a", "b"].map((m) => ["S0", "S3"].map((k) => `<td class="mono">${M[m][st][k].right} / ${M[m][st][k].left}</td>`).join("")).join("")}</tr>`).join("");
+  $("netButtons").innerHTML = fk.map((k) => `<button class="${k === netKey ? "on" : ""}" data-k="${k}">${k}</button>`).join("") +
+    ` <button class="${netCase === "same_year" ? "on" : ""}" data-c="same_year">${ru() ? "все в один год" : "all in one year"}</button>` +
+    `<button class="${netCase === "over_10_years" ? "on" : ""}" data-c="over_10_years">${ru() ? "за 10 лет" : "over 10 years"}</button>`;
+  $("netButtons").querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.dataset.k) netKey = b.dataset.k; if (b.dataset.c) netCase = b.dataset.c; renderMore(); });
+  const net = D.network[netKey][netCase], cv = $("netChart"), ctx = cv.getContext("2d"), Wd = cv.width, H = cv.height, Lp = 40, B = 24;
+  ctx.clearRect(0, 0, Wd, H); ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "12px system-ui";
+  ctx.beginPath(); ctx.moveTo(Lp, 6); ctx.lineTo(Lp, H - B); ctx.lineTo(Wd - 6, H - B); ctx.stroke();
+  const yMax = 100, X = (x) => Lp + x / 50 * (Wd - Lp - 6), Y = (y) => H - B - y / yMax * (H - B - 6);
+  for (let x = 0; x <= 50; x += 5) ctx.fillText(String(x), X(x) - 6, H - 8);
+  [0, 50, 100].forEach((y) => ctx.fillText(String(y), 6, Y(y) + 4));
+  ctx.fillStyle = css(FATE_COL[netKey]);
+  net.per_year.forEach((v, y) => { if (v) ctx.fillRect(X(y) + 1, Y(v), X(1) - X(0) - 2, Y(0) - Y(v)); });
+  $("netCaption").textContent = ru() ? `${netKey}: всего перекладок ${net.total}, пик — ${net.peak} участков из 100 в одном году.` : `${netKey}: ${net.total} resurfacings, peak ${net.peak} of 100 sections in one year.`;
+  const N = D.nl;
+  $("nlTable").innerHTML = `<tr><th></th><th>${ru() ? "Перекладок, км в год" : "Resurfaced, km/year"}</th><th>${ru() ? "Площадь, км² в год" : "Area, km²/year"}</th><th>${ru() ? "Млн € в год (цены 1998)" : "M€/year (1998 prices)"}</th><th>${ru() ? "CO₂ от битума, тыс. т в год" : "CO₂ from bitumen, kt/year"}</th><th>${ru() ? "Газ, млн м³ в год" : "Gas, million m³/year"}</th></tr>` +
+    fk.map((k) => { const f = N.fates[k]; return `<tr><td>${k} · ${L(D.fates[k].name)}</td><td class="mono">${f.km_per_year}</td><td class="mono">${f.area_km2_per_year}</td><td class="mono">${f.million_eur_per_year_1998}</td><td class="mono">${f.co2_kt_per_year[0]}–${f.co2_kt_per_year[1]}</td><td class="mono">${f.gas_million_m3_per_year}</td></tr>`; }).join("");
+  $("nlNote").innerHTML = ru()
+    ? `Правых полос: ${N.right_lane_km} км = главные проезжие части Rijkswaterstaat 5 862 км (2024) × доля ZOAB 90 %, по одной правой полосе на проезжую часть (допущение), ширина 3,50 м. Цена замены слоя ZOAB — ${N.eur_per_m2_1998} €/м² по ценам 1998 г. (22,40 гульдена), без инфляции. CO₂ — только от битума (${N.co2_kg_m2[0]}–${N.co2_kg_m2[1]} кг/м²), газ — ${N.gas_m3_m2} м³/м². <b>Цена прогрева неизвестна и не вычтена</b> — экономия завышена.`
+    : `Right lanes: ${N.right_lane_km} km = Rijkswaterstaat main carriageways 5,862 km (2024) × ZOAB share 90 %, one right lane per carriageway (assumption), width 3.50 m. ZOAB replacement cost — ${N.eur_per_m2_1998} €/m² at 1998 prices (NLG 22.40), no inflation. CO₂ from bitumen only (${N.co2_kg_m2[0]}–${N.co2_kg_m2[1]} kg/m²), gas ${N.gas_m3_m2} m³/m². <b>Heating cost is unknown and not subtracted</b> — savings are overstated.`;
+}
+
+$("langBtn").onclick = () => { lang = ru() ? "en" : "ru"; localStorage.setItem("lt-lang", lang); renderStatic(); };
+$("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("lt-theme", theme); renderStatic(); };
+renderStatic();
+</script>
+</body>
+</html>
