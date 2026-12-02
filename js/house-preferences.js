@@ -5,7 +5,6 @@
     let theme = read('house-theme', 'light') === 'dark' ? 'dark' : 'light';
     const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
     const translations = {
-        'Геном дороги ↗': 'Road genome ↗',
         'АРХИТЕКТУРА КАК ЖИВАЯ СИСТЕМА': 'ARCHITECTURE AS A LIVING SYSTEM',
         'Дом начинается': 'A home begins', 'с возможностей': 'with possibilities',
         'Геном задаёт пространство решений. Воплощение связывает их в одну структуру — и начинает историю дома.': 'The genome defines a space of solutions. Embodiment brings them into one structure — and begins the story of a home.',
