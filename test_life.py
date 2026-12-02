@@ -9,10 +9,10 @@ import numpy as np
 
 from genes_db import SOURCES, all_genes, summary, value as g
 from life import (
-    ageing_ratio, by_sensors, healed_share, live, never, new_layer, step, steel_ratio,
-    temperature_factor, yearly,
+    SETTINGS, ageing_ratio, by_sensors, healed_share, live, never, new_layer, ravelling_onset, step,
+    steel_ratio, temperature_factor, yearly,
 )
-from run import calibrate
+from run import calibrate, netherlands_scale
 
 
 class GeneBaseTests(unittest.TestCase):
@@ -115,6 +115,48 @@ class LifeTests(unittest.TestCase):
         a = live("left", 4, self.rates["left"], by_sensors, seed=7)
         b = live("left", 4, self.rates["left"], by_sensors, seed=7)
         self.assertEqual(a["years"], b["years"])
+
+
+class NewPartsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.rates = calibrate()
+
+    def test_calendar_starts_in_december(self):
+        layer = new_layer("right", 4, self.rates["right"], seed=1)
+        layer.month = 0
+        self.assertEqual(layer.calendar_month, 12)
+        layer.month = 6
+        self.assertEqual(layer.calendar_month, 6)
+
+    def test_no_heating_outside_warm_months(self):
+        SETTINGS["weather"] = "warm"
+        layer = new_layer("right", 4, self.rates["right"], seed=2)
+        for _ in range(12 * 15):
+            for rule in (yearly, by_sensors):
+                if rule(layer):
+                    self.assertIn(layer.calendar_month, range(5, 10))
+            if not step(layer, yearly(layer)):
+                break
+
+    def test_steel_reading_b_moves_onset_up(self):
+        layer = new_layer("right", 4, self.rates["right"], seed=3)
+        SETTINGS["steel_mode"] = "a"
+        a = ravelling_onset(layer).mean()
+        SETTINGS["steel_mode"] = "b"
+        b = ravelling_onset(layer).mean()
+        SETTINGS["steel_mode"] = "a"
+        self.assertAlmostEqual(a, g("M.3"))
+        self.assertGreater(b, a)
+        self.assertLess(b, 1.0)
+
+    def test_netherlands_scale_arithmetic(self):
+        fake = {"S0": {"lanes": {"right": {"years": 10.0}}}}
+        out = netherlands_scale(fake)
+        km = g("H.1") * g("4.22") / 100
+        self.assertEqual(out["right_lane_km"], round(km))
+        self.assertEqual(out["fates"]["S0"]["km_per_year"], round(km / 10))
+        self.assertAlmostEqual(out["eur_per_m2_1998"], round(22.40 / 2.20371, 2))
 
 
 if __name__ == "__main__":
