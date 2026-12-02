@@ -36,6 +36,8 @@ import numpy as np
 from genes_db import value as g
 
 CELL_M = 1.0                      # длина клетки, м
+WARM_MONTHS = range(5, 10)        # май–сентябрь (ген M.14)
+SETTINGS = {"weather": "warm", "steel_mode": "a"}   # варианты модели (меняет run.py)
 LANES = ("right", "left")
 MONTHS_MAX = 12 * 80
 
@@ -145,6 +147,32 @@ class Layer:
     def age(self) -> float:
         return self.month / 12
 
+    @property
+    def calendar_month(self) -> int:
+        """Месяц года (1–12). Слой уложен в декабре (ген 14.1)."""
+        return (11 + self.month) % 12 + 1
+
+    def can_heat(self) -> bool:
+        """Можно ли греть в этом месяце: по умолчанию только май–сентябрь (M.14)."""
+        return SETTINGS["weather"] == "any" or self.calendar_month in WARM_MONTHS
+
+
+def ravelling_onset(layer: "Layer") -> np.ndarray:
+    """С какой потери жёсткости начинают вылетать камни.
+
+    Толкование (а), в модели по умолчанию: порог M.3 одинаковый, сталь
+    только замедляет потерю камней.
+    Толкование (б), вариант M.15: сталь ещё и отодвигает порог. Керны со
+    сталью 4 % растягиваются до разрушения на 42,1 % больше (ген 4F.7), и
+    часть оставшегося запаса (1 − порог) уходит в эту пластичность:
+    порог_б = порог + (1 − порог) · (1 − 1 / (1 + 0,421 · сталь/4 · хаос стали)).
+    """
+    onset = g("M.3")
+    if SETTINGS["steel_mode"] != "b" or layer.steel <= 0:
+        return np.full(len(layer.steel_local), onset)
+    gain = 1 + (g("4F.7") / 100) * (layer.steel / 4) * layer.steel_local
+    return onset + (1 - onset) * (1 - 1 / gain)
+
 
 def new_layer(lane: str, steel: float, rate: float, seed: int) -> Layer:
     """Новый слой полосы. Хаос клеток — своё зерно у каждой полосы и слоя."""
@@ -174,7 +202,7 @@ def step(layer: Layer, heat: bool, temp_c: float = 85.0) -> bool:
         layer.last_heating = layer.month
         layer.history.append((layer.month, "heating"))
 
-    onset = g("M.3")
+    onset = ravelling_onset(layer)
     ratio = 1.0 + (steel_ratio(layer.steel, age) - 1.0) * layer.steel_local
     excess = np.clip(layer.total - onset, 0.0, None)
     layer.stones = np.minimum(1.0, layer.stones + g("M.4") * excess / ratio / 12)   # камни не возвращаются
@@ -193,18 +221,23 @@ def never(layer: Layer) -> bool:
 
 
 def yearly(layer: Layer) -> bool:
-    return layer.month % 12 == 0
+    """Раз в год, в июне (или в декабре годовщины, если погоду не учитываем)."""
+    if SETTINGS["weather"] == "any":
+        return layer.month % 12 == 0
+    return layer.calendar_month == 6
 
 
 def every_4_5_years(layer: Layer) -> bool:
-    return layer.month % 54 == 0
+    """Раз в 4,5 года: как только прошло 54 месяца и месяц подходит для прогрева."""
+    return layer.month - max(layer.last_heating, 0) >= 54 and layer.can_heat()
 
 
 def by_sensors(layer: Layer) -> bool:
     """Дорога решает сама: греть, когда средняя потеря жёсткости полосы
     дошла до зоны 2 (жёсткость 54 %, ген 11H.5), не чаще раза в M.12 месяцев."""
     zone2 = 1 - g("11H.5") / 100
-    return layer.total.mean() >= zone2 and layer.month - layer.last_heating >= g("M.12")
+    return (layer.total.mean() >= zone2 and layer.month - layer.last_heating >= g("M.12")
+            and layer.can_heat())
 
 
 FATES = {

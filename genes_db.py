@@ -26,6 +26,13 @@ SOURCES = {
     "HWA": "RWS DWW, Handleiding Wegenbouw — Ontwerp Hemelwaterafvoer, 1988 — https://open.rijkswaterstaat.nl/publish/pages/118710/handleiding_wegenbouw_ontwerp_hemelwaterafvoer.pdf",
     "PRESS14": "Verkeerskunde, 26.06.2014, Primeur self-healing asfalt in Vlissingen — https://www.verkeerskunde.nl/2014/06/26/primeur-self-healing-asfalt-in-vlissingen/",
     "TNO": "TNO, Data-driven approach increases road maintenance efficiency, 2023 — https://tno.nl/en/newsroom/insights/2023/06/data-road-maintenance-sustainable",
+    "RF24": "Rijksfinanciën, Jaarverslag 2024, Instandhouding netwerken Rijkswaterstaat — https://www.rijksfinancien.nl/jaarverslag/2024/A/onderdeel/7645351",
+    "RWS98": "RWS DWW, Tien jaar ervaring met zeer open asfaltbeton (ZOAB) — https://open.rijkswaterstaat.nl/publish/pages/122986/6-2-560-dww-wnu_.pdf",
+    "RWS510": "RWS DWW, ZOAB, hoe lang gaat het mee? — https://open.rijkswaterstaat.nl/publish/pages/136951/6-2-510-dww.pdf",
+    "BNL": "Bouwend Nederland, informatieblad lage-temperatuur asfalt — https://bnl-productie-umbraco.azurewebsites.net/media/16033/informatieblad-vbw-v2.pdf",
+    "ECO": "Ecochain, CO2 van bitumen — https://ecochain.com/nl/?p=20645",
+    "ZLD": "Provincie Zeeland, onderzoeksrapport verkeer (IB17) — https://www.zeeland.nl/sites/default/files/digitaalarchief/IB17_91ce631c.pdf",
+    "EUR": "Official euro conversion rate: 1 EUR = 2.20371 NLG (Council Regulation (EC) No 2866/98)",
     "US": "Living Things: выбрано нами для модели (нет данных)",
 }
 
@@ -48,6 +55,7 @@ FAMILIES = {
     "F12": ("Предел и провал", "Limits and failure"),
     "F13": ("Старение", "Ageing"),
     "F14": ("Участок и история", "Section and history"),
+    "F16": ("Иерархия: сеть, деньги, CO₂", "Hierarchy: network, money, CO₂"),
     "F15": ("Модель: выбранные и подобранные числа", "Model: chosen and fitted numbers"),
 }
 
@@ -235,6 +243,20 @@ _ROWS = [
     ("14.3", "F14", "Финансирование", "Financed by", "Rijkswaterstaat", "", "data", "L", "ch. 7.3", False),
     ("14.4", "F14", "Наука", "Research", "TU Delft Microlab", "", "data", "L", "", False),
     ("14.5", "F14", "Состояние сегодня", "Condition today", None, "", "unknown", "", "", False),
+    # --- F16 Иерархия -------------------------------------------------------------
+    ("H.1", "F16", "Главные проезжие части автострад RWS (2024)", "RWS main carriageways (2024)", 5862, "km", "data", "RF24", "Instandhouding, kerncijfers", True),
+    ("H.2", "F16", "Соединительные дороги и съезды RWS (2024)", "RWS connecting roads and ramps (2024)", 1623, "km", "data", "RF24", "kerncijfers", False),
+    ("H.3", "F16", "Доля сети под ZOAB в 1998 г.", "Share of network with ZOAB in 1998", 43, "%", "data", "RWS98", "", False),
+    ("H.4", "F16", "Площадь ZOAB в 1998 г.", "ZOAB area in 1998", 33, "km²", "data", "RWS98", "", False),
+    ("H.5", "F16", "Замена слоя ZOAB, цена (1998, гульдены за м²)", "ZOAB layer replacement cost (1998, guilders/m²)", 22.40, "NLG/m²", "data", "RWS98", "", True),
+    ("H.6", "F16", "Курс: гульденов за 1 евро (фиксированный)", "Guilders per euro (fixed rate)", 2.20371, "NLG/EUR", "data", "EUR", "", True),
+    ("H.7", "F16", "Замена ZOAB «каждые 10–15 лет»", "ZOAB replaced 'every 10–15 years'", "10–15", "years", "data", "RWS510", "", False),
+    ("H.8", "F16", "Газ на производство асфальта", "Natural gas for asphalt production", 9, "m³/t", "data", "BNL", "", True),
+    ("H.9", "F16", "CO₂ от битума (нижняя граница)", "CO₂e of bitumen (low)", 500, "kg CO₂e/t bitumen", "data", "ECO", "", True),
+    ("H.10", "F16", "CO₂ от битума (верхняя граница)", "CO₂e of bitumen (high)", 620, "kg CO₂e/t bitumen", "data", "ECO", "", True),
+    ("H.11", "F16", "Доля грузовиков на A58 — больше", "Truck share on A58 — more than", 10, "%", "data", "ZLD", "", False),
+    ("H.12", "F16", "Цена прогрева 1 м²", "Cost of heating 1 m²", None, "EUR/m²", "unknown", "", "", False),
+    ("H.13", "F16", "Цена часа закрытия полосы", "Cost of one lane-closure hour", None, "EUR/h", "unknown", "", "", False),
 ]
 
 # Числа модели, которых нет в данных. Помечены явно.
@@ -250,6 +272,9 @@ MODEL_ROWS = [
     ("M.9", "F15", "Разброс стали между клетками (комки, укорочение)", "Steel spread between cells (balls, shortening)", 0.10, "±share", "chosen", "US", "inner chaos; genes 4.12, 4.15", True),
     ("M.10", "F15", "Длина катушки машины вдоль полосы", "Machine coil length along the lane", 1.0, "m", "chosen", "US", "for closure time", True),
     ("M.13", "F15", "Доля повреждения от старения битума (прогрев её не лечит)", "Share of damage from bitumen ageing (not healed by heating)", 0.5, "share", "chosen", "US", "genes 12.1, 13.3: ravelling mainly after strong ageing", True),
+    ("M.14", "F15", "Греть только в тёплые месяцы: с мая по сентябрь", "Heat only in warm months: May to September", "5–9", "months", "chosen", "US", "gene 11C.7: calm, warm, sunny day", True),
+    ("M.15", "F15", "Толкование стали (б): сталь отодвигает порог выкрашивания", "Steel reading (b): steel moves the ravelling onset", None, "", "chosen", "US", "gene 4F.7: +42.1 % deformation; variant only", True),
+    ("M.16", "F15", "Плотность уложенного пористого асфальта", "Density of laid porous asphalt", 2.0, "t/m³", "chosen", "US", "for CO₂ and gas per m²", True),
     ("M.12", "F15", "Датчики: не греть чаще, чем раз в", "Sensors: heat no more often than once in", 6, "months", "chosen", "US", "", True),
     ("M.11", "F15", "Влияние 8 % стали после старения (нет данных по кернам 8 %)", "Effect of 8 % steel after ageing (no 8 % core data)", None, "×", "chosen", "US", "lab fresh ratio scaled like 4 % cores", True),
 ]

@@ -58,6 +58,7 @@
                 $('experience').append(node);
             });
         }
+        window.housePreferences.apply();
     }
     $('traits').innerHTML = traits.map(([key, label, hint]) => `<div class="trait"><label for="${key}">${label}<output id="value-${key}" for="${key}"></output></label><p id="hint-${key}">${hint}</p><input type="range" id="${key}" min="0" max="100" step="1" aria-describedby="hint-${key}"></div>`).join('');
     traits.forEach(([key]) => $(key).addEventListener('input', event => {

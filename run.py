@@ -20,7 +20,10 @@ from __future__ import annotations
 import json
 
 from genes_db import FAMILIES, SOURCES, all_genes, summary, value as g
-from life import FATES, LANES, live, never
+import numpy as np
+
+import life
+from life import FATES, LANES, SETTINGS, live, never
 
 SEED = 1
 YEARS_PLACE = 50
@@ -72,6 +75,65 @@ def closure_hours(heatings: int, resurfacings: int) -> dict:
             "heating_old_h": round(heatings * old, 1), "heating_new_h": round(heatings * new, 1)}
 
 
+NETWORK_SECTIONS = 100
+
+
+def network_waves(rate: float, steel: float) -> dict:
+    """Сеть из NETWORK_SECTIONS участков правой полосы, 50 лет.
+
+    Два случая: все участки уложены в один год, и уложены равномерно за 10 лет.
+    У каждого участка свой хаос (своё зерно). Считаем перекладки по годам и пик.
+    Это проверка тезиса «ОБЩЕЙ КАРТИНЫ» §10: одно правило на всех → волны работ.
+    """
+    result = {}
+    for key, (policy, _) in FATES.items():
+        per_case = {}
+        for case, spread in (("same_year", 0), ("over_10_years", 10)):
+            per_year = [0] * YEARS_PLACE
+            for k in range(NETWORK_SECTIONS):
+                start = (k * spread) // NETWORK_SECTIONS if spread else 0
+                t, layer_no = float(start), 0
+                while t < YEARS_PLACE:
+                    one = live("right", steel, rate, policy, seed=1000 + k * 37 + layer_no)
+                    t += one["years"]
+                    if t < YEARS_PLACE and not one["alive"]:
+                        per_year[int(t)] += 1
+                    layer_no += 1
+            per_case[case] = {"per_year": per_year, "peak": max(per_year), "total": sum(per_year)}
+        result[key] = per_case
+    return result
+
+
+def netherlands_scale(fates: dict) -> dict:
+    """Грубый пересчёт на сеть Нидерландов — только правые полосы.
+
+    Правых полос: главные проезжие части RWS (H.1) × доля ZOAB (4.22),
+    по одной правой полосе на проезжую часть (допущение), ширина 3,50 м (6.1).
+    Перекладок в год ≈ длина / срок слоя. Цена — по цене 1998 года (H.5, H.6),
+    без инфляции. CO₂ — только от битума (H.9, H.10), газ — H.8;
+    масса слоя = 50 мм (4.2) × плотность (M.16); доля битума = 5,2 / 105,2 (4.9).
+    """
+    km = g("H.1") * g("4.22") / 100
+    width = g("6.1")
+    eur_m2 = g("H.5") / g("H.6")
+    tonnes_m2 = g("4.2") / 1000 * g("M.16")
+    bitumen_share = g("4.9") / (100 + g("4.9"))
+    out = {"right_lane_km": round(km), "eur_per_m2_1998": round(eur_m2, 2),
+           "co2_kg_m2": [round(tonnes_m2 * bitumen_share * g("H.9"), 2), round(tonnes_m2 * bitumen_share * g("H.10"), 2)],
+           "gas_m3_m2": round(tonnes_m2 * g("H.8"), 2), "fates": {}}
+    for key, f in fates.items():
+        life_years = f["lanes"]["right"]["years"]
+        area = km * 1000 * width / life_years                # м² в год
+        out["fates"][key] = {
+            "km_per_year": round(km / life_years),
+            "area_km2_per_year": round(area / 1e6, 2),
+            "million_eur_per_year_1998": round(area * eur_m2 / 1e6, 1),
+            "co2_kt_per_year": [round(area * c / 1e6, 1) for c in out["co2_kg_m2"]],
+            "gas_million_m3_per_year": round(area * out["gas_m3_m2"] / 1e6, 2),
+        }
+    return out
+
+
 def build() -> dict:
     rates = calibrate()
     steel_real = g("4.11")
@@ -100,6 +162,27 @@ def build() -> dict:
         temp_table[f"{temp:g}"] = {lane: round(live(lane, steel_real, rates[lane], FATES["S3"][0], temp, seed=SEED)["years"], 1)
                                    for lane in LANES}
 
+    # Погода: греть в любой месяц или только в мае–сентябре (M.14)
+    weather_table = {}
+    for mode in ("any", "warm"):
+        SETTINGS["weather"] = mode
+        weather_table[mode] = {key: {lane: [round(r["years"], 1), r["heatings"]] for lane in LANES
+                                     for r in [live(lane, steel_real, rates[lane], policy, seed=SEED)]}
+                               for key, (policy, _) in FATES.items()}
+    SETTINGS["weather"] = "warm"
+
+    # Два толкования стали: (а) замедляет потерю камней; (б) ещё и отодвигает порог (M.15)
+    steel_mode_table = {}
+    for mode in ("a", "b"):
+        SETTINGS["steel_mode"] = mode
+        steel_mode_table[mode] = {f"{st:g}": {key: {lane: round(live(lane, st, rates[lane], FATES[key][0], seed=SEED)["years"], 1)
+                                                     for lane in LANES} for key in ("S0", "S3")}
+                                  for st in (0.0, g("4.11"), g("4.10"))}
+    SETTINGS["steel_mode"] = "a"
+
+    network = network_waves(rates["right"], steel_real)
+    nl = netherlands_scale(fates)
+
     import genes_db
     ageing_table = {}
     original = genes_db.value("M.13")
@@ -119,6 +202,8 @@ def build() -> dict:
         "summary": summary(), "families": FAMILIES, "sources": SOURCES, "genes": genes,
         "rates": rates, "fates": fates, "steel_table": steel_table, "temp_table": temp_table,
         "ageing_table": ageing_table, "max_years": 80,
+        "weather_table": weather_table, "steel_mode_table": steel_mode_table,
+        "network": network, "nl": nl,
         "thresholds": {"onset": g("M.3"), "resurfacing": g("M.5"), "zone2": 1 - g("11H.5") / 100},
     }
 
@@ -137,6 +222,10 @@ def main() -> None:
     print("steel:", data["steel_table"])
     print("temperature (S3):", data["temp_table"])
     print("ageing share (M.13):", data["ageing_table"])
+    print("weather:", data["weather_table"])
+    print("steel modes:", data["steel_mode_table"])
+    print("network peaks:", {k: {c: v[c]["peak"] for c in v} for k, v in data["network"].items()})
+    print("NL:", data["nl"])
 
 
 if __name__ == "__main__":
