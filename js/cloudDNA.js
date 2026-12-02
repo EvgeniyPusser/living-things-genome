@@ -62,7 +62,8 @@ class CloudDNA {
 
         // Регуляторный слой выбирает конкретные варианты из пространства возможностей
         rs.stairsCount = this.core.stairs.countOptions[
-            Math.floor(this.core.stairs.countOptions.length * this.core.complexity)
+            Math.min(this.core.stairs.countOptions.length - 1,
+                Math.floor(this.core.stairs.countOptions.length * this.core.complexity))
         ];
         rs.stairSteepness = this.core.stairs.steepnessRange[0] +
             (this.core.stairs.steepnessRange[1] - this.core.stairs.steepnessRange[0]) *
