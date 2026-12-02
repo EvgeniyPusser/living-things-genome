@@ -51,6 +51,7 @@
 <body>
 <header>
   <b>Living Things · Cloud DNA</b>
+  <a href="index.html" style="color:var(--muted)">Living House ↗</a>
   <button id="langBtn"></button><button id="themeBtn"></button>
 </header>
 <main>
@@ -120,6 +121,27 @@
     <div class="card" style="margin-top:14px"><h3 style="margin-top:0" data-t="tempH"></h3><table id="tempTable"></table></div>
   </section>
 
+  <!-- ================= Погода и сталь ================= -->
+  <section>
+    <h2 data-t="moreH"></h2>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0" data-t="weatherH"></h3><table id="weatherTable"></table><p class="note" data-t="weatherNote"></p></div>
+      <div class="card"><h3 style="margin-top:0" data-t="steelModeH"></h3><table id="steelModeTable"></table><p class="note" data-t="steelModeNote"></p></div>
+    </div>
+  </section>
+
+  <!-- ================= Сеть и страна ================= -->
+  <section>
+    <h2 data-t="netH"></h2>
+    <p class="note" data-t="netNote"></p>
+    <div class="controls" id="netButtons"></div>
+    <canvas id="netChart" width="1000" height="220"></canvas>
+    <p class="note" id="netCaption"></p>
+    <h3 data-t="nlH"></h3>
+    <div class="card"><table id="nlTable"></table></div>
+    <p class="note" id="nlNote"></p>
+  </section>
+
   <p class="note" data-t="foot"></p>
 </main>
 
@@ -159,6 +181,14 @@ const T = {
   ageH: ["Share of damage from ageing (gene M.13, chosen) — years", "Доля повреждения от старения (ген M.13, выбрано) — лет"],
   ageNote: ["Heating heals micro-damage but not ageing. The authors' claim “+50–100 %” fits a share of about 0.33 or less.", "Прогрев лечит микроповреждения, но не старение. Утверждению авторов «+50–100 %» соответствует доля около 0,33 и меньше."],
   tempH: ["Heating temperature for fate S3 — years", "Температура прогрева для судьбы S3 — лет"],
+  moreH: ["Weather and two readings of steel", "Погода и два толкования стали"],
+  weatherH: ["Heating any month vs only May–September (gene M.14) — years / heatings", "Греть в любой месяц или только в мае–сентябре (ген M.14) — лет / прогревов"],
+  weatherNote: ["Liu: heat on a calm, warm, sunny day; the surface cools from 85 to 12 °C in one hour. In the model, heating is allowed only in May–September.", "Лю: греть в безветренный тёплый солнечный день; поверхность остывает с 85 до 12 °C за час. В модели прогрев разрешён только в мае–сентябре."],
+  steelModeH: ["Two readings of steel — layer life, years (right / left)", "Два толкования стали — срок слоя, лет (правая / левая)"],
+  steelModeNote: ["(a) steel only slows stone loss (Cantabro). (b) steel also moves the onset of ravelling: cores with steel deform 42.1 % more before failure (gene 4F.7). Which is right can be told only by inspections of A58 next to plain ZOAB.", "(а) сталь только замедляет потерю камней (Cantabro). (б) сталь ещё и отодвигает начало выкрашивания: керны со сталью растягиваются до разрушения на 42,1 % больше (ген 4F.7). Какое верно, покажут только осмотры A58 рядом с обычным ZOAB."],
+  netH: ["Network: 100 sections of the right lane over 50 years", "Сеть: 100 участков правой полосы за 50 лет"],
+  netNote: ["Each section has its own inner chaos. Built in the same year, they all need resurfacing almost at once — a wave of works (Overall Picture §10). Built over 10 years, the wave is spread out.", "У каждого участка свой внутренний хаос. Уложенные в один год, почти все требуют перекладки одновременно — волна работ («ОБЩАЯ КАРТИНА» §10). Уложенные за 10 лет — волна растянута."],
+  nlH: ["Rough scale to the Netherlands — right lanes only", "Грубый масштаб на Нидерланды — только правые полосы"],
   foot: ["Object created by TU Delft (E. Schlangen's group) with Heijmans-Breijn and Rijkswaterstaat. Compiled from open publications by Evgenii Bogomazov-Pusser; the authors have not reviewed it. Results are model outputs (run.py), not measurements.", "Объект создан TU Delft (группа Э. Схлангена) с Heijmans-Breijn и Rijkswaterstaat. Составлено по открытым публикациям Евгением Богомазовым-Пуссером; авторы не проверяли. Результаты — вывод модели (run.py), не измерения."],
 };
 const t = (k) => T[k][ru() ? 1 : 0];
@@ -178,7 +208,7 @@ function renderStatic() {
   $("themeBtn").textContent = theme === "dark" ? (ru() ? "Светлая" : "Light") : (ru() ? "Тёмная" : "Dark");
   $("laneSel").innerHTML = Object.entries(LANE_NAME).map(([k, v]) => `<option value="${k}">${v[ru() ? 1 : 0]}</option>`).join("");
   $("fateSel").innerHTML = Object.entries(D.fates).map(([k, f]) => `<option value="${k}" ${k === "S3" ? "selected" : ""}>${k} · ${L(f.name)}</option>`).join("");
-  renderDb(); renderFates(); renderVariants(); renderGenome();
+  renderDb(); renderFates(); renderVariants(); renderGenome(); renderMore();
 }
 
 // ---------------- Геном: паспорт, состояние, иерархия, опыт ----------------
@@ -299,6 +329,37 @@ function renderVariants() {
   $("ageTable").innerHTML = head + Object.entries(D.ageing_table).map(([s, row]) =>
     `<tr><td>${s}${s === "0.5" ? (ru() ? " (в модели)" : " (in model)") : ""}</td>${fk.map((k) => `<td class="mono">${laneCells(row[k])}</td>`).join("")}</tr>`).join("") + `<tr><td colspan="5" class="note">${note}</td></tr>`;
   $("tempTable").innerHTML = `<tr><th>°C</th><th>${note}</th></tr>` + Object.entries(D.temp_table).map(([tc, o]) => `<tr><td>${tc}</td><td class="mono">${laneCells(o)}</td></tr>`).join("");
+}
+
+// ---------------- Погода, сталь, сеть, страна ----------------
+let netKey = "S1", netCase = "same_year";
+function renderMore() {
+  const fk = Object.keys(D.fates);
+  const W = D.weather_table;
+  $("weatherTable").innerHTML = `<tr><th></th><th>${ru() ? "любой месяц" : "any month"}</th><th>${ru() ? "май–сентябрь" : "May–Sep"}</th></tr>` +
+    fk.map((k) => ["right", "left"].map((lane) => `<tr><td>${k} · ${LANE_NAME[lane][ru() ? 1 : 0]}</td><td class="mono">${W.any[k][lane][0]} / ${W.any[k][lane][1]}</td><td class="mono">${W.warm[k][lane][0]} / ${W.warm[k][lane][1]}</td></tr>`).join("")).join("");
+  const M = D.steel_mode_table;
+  $("steelModeTable").innerHTML = `<tr><th>${ru() ? "Сталь" : "Steel"}</th><th>(а) S0</th><th>(а) S3</th><th>(б) S0</th><th>(б) S3</th></tr>` +
+    Object.keys(M.a).map((st) => `<tr><td>${st} %</td>${["a", "b"].map((m) => ["S0", "S3"].map((k) => `<td class="mono">${M[m][st][k].right} / ${M[m][st][k].left}</td>`).join("")).join("")}</tr>`).join("");
+  $("netButtons").innerHTML = fk.map((k) => `<button class="${k === netKey ? "on" : ""}" data-k="${k}">${k}</button>`).join("") +
+    ` <button class="${netCase === "same_year" ? "on" : ""}" data-c="same_year">${ru() ? "все в один год" : "all in one year"}</button>` +
+    `<button class="${netCase === "over_10_years" ? "on" : ""}" data-c="over_10_years">${ru() ? "за 10 лет" : "over 10 years"}</button>`;
+  $("netButtons").querySelectorAll("button").forEach((b) => b.onclick = () => { if (b.dataset.k) netKey = b.dataset.k; if (b.dataset.c) netCase = b.dataset.c; renderMore(); });
+  const net = D.network[netKey][netCase], cv = $("netChart"), ctx = cv.getContext("2d"), Wd = cv.width, H = cv.height, Lp = 40, B = 24;
+  ctx.clearRect(0, 0, Wd, H); ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "12px system-ui";
+  ctx.beginPath(); ctx.moveTo(Lp, 6); ctx.lineTo(Lp, H - B); ctx.lineTo(Wd - 6, H - B); ctx.stroke();
+  const yMax = 100, X = (x) => Lp + x / 50 * (Wd - Lp - 6), Y = (y) => H - B - y / yMax * (H - B - 6);
+  for (let x = 0; x <= 50; x += 5) ctx.fillText(String(x), X(x) - 6, H - 8);
+  [0, 50, 100].forEach((y) => ctx.fillText(String(y), 6, Y(y) + 4));
+  ctx.fillStyle = css(FATE_COL[netKey]);
+  net.per_year.forEach((v, y) => { if (v) ctx.fillRect(X(y) + 1, Y(v), X(1) - X(0) - 2, Y(0) - Y(v)); });
+  $("netCaption").textContent = ru() ? `${netKey}: всего перекладок ${net.total}, пик — ${net.peak} участков из 100 в одном году.` : `${netKey}: ${net.total} resurfacings, peak ${net.peak} of 100 sections in one year.`;
+  const N = D.nl;
+  $("nlTable").innerHTML = `<tr><th></th><th>${ru() ? "Перекладок, км в год" : "Resurfaced, km/year"}</th><th>${ru() ? "Площадь, км² в год" : "Area, km²/year"}</th><th>${ru() ? "Млн € в год (цены 1998)" : "M€/year (1998 prices)"}</th><th>${ru() ? "CO₂ от битума, тыс. т в год" : "CO₂ from bitumen, kt/year"}</th><th>${ru() ? "Газ, млн м³ в год" : "Gas, million m³/year"}</th></tr>` +
+    fk.map((k) => { const f = N.fates[k]; return `<tr><td>${k} · ${L(D.fates[k].name)}</td><td class="mono">${f.km_per_year}</td><td class="mono">${f.area_km2_per_year}</td><td class="mono">${f.million_eur_per_year_1998}</td><td class="mono">${f.co2_kt_per_year[0]}–${f.co2_kt_per_year[1]}</td><td class="mono">${f.gas_million_m3_per_year}</td></tr>`; }).join("");
+  $("nlNote").innerHTML = ru()
+    ? `Правых полос: ${N.right_lane_km} км = главные проезжие части Rijkswaterstaat 5 862 км (2024) × доля ZOAB 90 %, по одной правой полосе на проезжую часть (допущение), ширина 3,50 м. Цена замены слоя ZOAB — ${N.eur_per_m2_1998} €/м² по ценам 1998 г. (22,40 гульдена), без инфляции. CO₂ — только от битума (${N.co2_kg_m2[0]}–${N.co2_kg_m2[1]} кг/м²), газ — ${N.gas_m3_m2} м³/м². <b>Цена прогрева неизвестна и не вычтена</b> — экономия завышена.`
+    : `Right lanes: ${N.right_lane_km} km = Rijkswaterstaat main carriageways 5,862 km (2024) × ZOAB share 90 %, one right lane per carriageway (assumption), width 3.50 m. ZOAB replacement cost — ${N.eur_per_m2_1998} €/m² at 1998 prices (NLG 22.40), no inflation. CO₂ from bitumen only (${N.co2_kg_m2[0]}–${N.co2_kg_m2[1]} kg/m²), gas ${N.gas_m3_m2} m³/m². <b>Heating cost is unknown and not subtracted</b> — savings are overstated.`;
 }
 
 $("langBtn").onclick = () => { lang = ru() ? "en" : "ru"; localStorage.setItem("lt-lang", lang); renderStatic(); };
