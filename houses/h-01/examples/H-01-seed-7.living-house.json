@@ -1,0 +1,1547 @@
+{
+ "format": "living-house-model",
+ "version": "1.0",
+ "meta": {
+  "name": "Living House H-01 · embodiment 7",
+  "author": "Living Things genome (houses/h-01)",
+  "updated": "2026-12-03"
+ },
+ "nodes": [
+  {
+   "id": "SITE-1",
+   "type": "site",
+   "name": "Site (not fixed)"
+  },
+  {
+   "id": "B-1",
+   "type": "building",
+   "name": "Living House H-01"
+  },
+  {
+   "id": "ST-1",
+   "type": "storey",
+   "name": "Ground floor"
+  },
+  {
+   "id": "ST-2",
+   "type": "storey",
+   "name": "Upper floor"
+  },
+  {
+   "id": "F-1",
+   "type": "foundation",
+   "name": "Foundation (strip)"
+  },
+  {
+   "id": "COL-1",
+   "type": "column",
+   "name": "Column 1"
+  },
+  {
+   "id": "COL-2",
+   "type": "column",
+   "name": "Column 2"
+  },
+  {
+   "id": "COL-3",
+   "type": "column",
+   "name": "Column 3"
+  },
+  {
+   "id": "COL-4",
+   "type": "column",
+   "name": "Column 4"
+  },
+  {
+   "id": "COL-5",
+   "type": "column",
+   "name": "Column 5"
+  },
+  {
+   "id": "COL-6",
+   "type": "column",
+   "name": "Column 6"
+  },
+  {
+   "id": "COL-7",
+   "type": "column",
+   "name": "Column 7"
+  },
+  {
+   "id": "S-1",
+   "type": "slab",
+   "name": "Ground slab"
+  },
+  {
+   "id": "S-2",
+   "type": "slab",
+   "name": "First-floor slab"
+  },
+  {
+   "id": "R-1",
+   "type": "roof",
+   "name": "Roof (gable)"
+  },
+  {
+   "id": "STR-1",
+   "type": "stair",
+   "name": "Stair (straight)"
+  },
+  {
+   "id": "W-1",
+   "type": "wall",
+   "name": "Facade panel F-01 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-2",
+   "type": "wall",
+   "name": "Facade panel F-02 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-3",
+   "type": "wall",
+   "name": "Facade panel F-03 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-4",
+   "type": "wall",
+   "name": "Facade panel F-04 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-5",
+   "type": "wall",
+   "name": "Facade panel F-05 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-6",
+   "type": "wall",
+   "name": "Facade panel F-06 (non-loadbearing, 3.6 m)"
+  },
+  {
+   "id": "W-7",
+   "type": "wall",
+   "name": "Facade panel F-07 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-8",
+   "type": "wall",
+   "name": "Facade panel F-08 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-9",
+   "type": "wall",
+   "name": "Facade panel F-09 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-10",
+   "type": "wall",
+   "name": "Facade panel F-10 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-11",
+   "type": "wall",
+   "name": "Facade panel F-11 (non-loadbearing, 2.4 m)"
+  },
+  {
+   "id": "W-12",
+   "type": "wall",
+   "name": "Facade panel F-12 (non-loadbearing, 3.6 m)"
+  },
+  {
+   "id": "SP-H1",
+   "type": "space",
+   "name": "Hall, ground floor"
+  },
+  {
+   "id": "SP-1",
+   "type": "space",
+   "name": "Entrance hall (2.9 m²)"
+  },
+  {
+   "id": "SP-2",
+   "type": "space",
+   "name": "Kitchen-living (15.8 m²)"
+  },
+  {
+   "id": "SP-3",
+   "type": "space",
+   "name": "Dining (2.9 m²)"
+  },
+  {
+   "id": "SP-4",
+   "type": "space",
+   "name": "Plant room (2.9 m²)"
+  },
+  {
+   "id": "SP-5",
+   "type": "space",
+   "name": "Study (5.8 m²)"
+  },
+  {
+   "id": "SP-H2",
+   "type": "space",
+   "name": "Landing, upper floor"
+  },
+  {
+   "id": "SP-6",
+   "type": "space",
+   "name": "Double bedroom (11.5 m²)"
+  },
+  {
+   "id": "SP-7",
+   "type": "space",
+   "name": "Double bedroom (11.5 m²)"
+  },
+  {
+   "id": "SP-8",
+   "type": "space",
+   "name": "Bathroom (4.3 m²)"
+  },
+  {
+   "id": "SP-9",
+   "type": "space",
+   "name": "Storage (2.9 m²)"
+  },
+  {
+   "id": "DR-1",
+   "type": "door",
+   "name": "Entrance door"
+  },
+  {
+   "id": "WIN-1",
+   "type": "window",
+   "name": "Window, Entrance hall"
+  },
+  {
+   "id": "WIN-2",
+   "type": "window",
+   "name": "Window, Kitchen-living"
+  },
+  {
+   "id": "WIN-3",
+   "type": "window",
+   "name": "Window, Dining"
+  },
+  {
+   "id": "WIN-4",
+   "type": "window",
+   "name": "Window, Study"
+  },
+  {
+   "id": "WIN-5",
+   "type": "window",
+   "name": "Window, Double bedroom"
+  },
+  {
+   "id": "WIN-6",
+   "type": "window",
+   "name": "Window, Double bedroom"
+  },
+  {
+   "id": "WIN-7",
+   "type": "window",
+   "name": "Window, Bathroom"
+  },
+  {
+   "id": "C-1",
+   "type": "centre",
+   "name": "Local controller and gateway"
+  },
+  {
+   "id": "C-2",
+   "type": "centre",
+   "name": "Second centre"
+  },
+  {
+   "id": "SN-M-01",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-01",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-02",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-02",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-03",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-03",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-04",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-04",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-05",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-05",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-06",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-06",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-07",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-07",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-08",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-08",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-09",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-09",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-10",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-10",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-11",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-11",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-M-12",
+   "type": "sensor",
+   "name": "Moisture behind the lower joint of F-12",
+   "kind": "leak"
+  },
+  {
+   "id": "SN-R-01",
+   "type": "sensor",
+   "name": "Rain",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-T-01",
+   "type": "sensor",
+   "name": "Room temperature",
+   "kind": "temperature"
+  },
+  {
+   "id": "SN-X-01",
+   "type": "sensor",
+   "name": "Humidity · Entrance hall",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-02",
+   "type": "sensor",
+   "name": "Humidity · Kitchen-living",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-03",
+   "type": "sensor",
+   "name": "Humidity · Dining",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-04",
+   "type": "sensor",
+   "name": "Humidity · Plant room",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-05",
+   "type": "sensor",
+   "name": "Humidity · Study",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-06",
+   "type": "sensor",
+   "name": "Humidity · Double bedroom",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-07",
+   "type": "sensor",
+   "name": "CO₂ · Double bedroom",
+   "kind": "co2"
+  },
+  {
+   "id": "SN-X-08",
+   "type": "sensor",
+   "name": "Humidity · Double bedroom",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-09",
+   "type": "sensor",
+   "name": "CO₂ · Double bedroom",
+   "kind": "co2"
+  },
+  {
+   "id": "SN-X-10",
+   "type": "sensor",
+   "name": "Humidity · Bathroom",
+   "kind": "humidity"
+  },
+  {
+   "id": "SN-X-11",
+   "type": "sensor",
+   "name": "Humidity · Storage",
+   "kind": "humidity"
+  },
+  {
+   "id": "N-1",
+   "type": "network",
+   "name": "Power",
+   "kind": "power"
+  },
+  {
+   "id": "N-2",
+   "type": "network",
+   "name": "Data",
+   "kind": "data"
+  },
+  {
+   "id": "N-3",
+   "type": "network",
+   "name": "Water supply",
+   "kind": "water"
+  },
+  {
+   "id": "N-4",
+   "type": "network",
+   "name": "Drainage",
+   "kind": "water"
+  },
+  {
+   "id": "N-5",
+   "type": "network",
+   "name": "Heating",
+   "kind": "water"
+  },
+  {
+   "id": "N-6",
+   "type": "network",
+   "name": "Ventilation",
+   "kind": "air"
+  },
+  {
+   "id": "N-7",
+   "type": "network",
+   "name": "Rainwater (tank)",
+   "kind": "water"
+  },
+  {
+   "id": "RS-1",
+   "type": "reserve",
+   "name": "Backup supply for gateway and log (1.0 kWh)",
+   "kind": "control"
+  },
+  {
+   "id": "RS-2",
+   "type": "reserve",
+   "name": "Shared reserve of spare modules (rule 4)",
+   "kind": "structural"
+  },
+  {
+   "id": "D-1",
+   "type": "device",
+   "name": "Heating: ashp, thermostat T-01",
+   "kind": "heating"
+  },
+  {
+   "id": "D-2",
+   "type": "device",
+   "name": "Ventilation: mev",
+   "kind": "ventilation"
+  },
+  {
+   "id": "D-3",
+   "type": "device",
+   "name": "Isolation valves (room, close automatically)",
+   "kind": "valve"
+  }
+ ],
+ "links": [
+  {
+   "type": "contains",
+   "from": "SITE-1",
+   "to": "B-1"
+  },
+  {
+   "type": "contains",
+   "from": "B-1",
+   "to": "ST-1"
+  },
+  {
+   "type": "contains",
+   "from": "B-1",
+   "to": "ST-2"
+  },
+  {
+   "type": "contains",
+   "from": "B-1",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-1"
+  },
+  {
+   "type": "supports",
+   "from": "COL-1",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-2"
+  },
+  {
+   "type": "supports",
+   "from": "COL-2",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-3"
+  },
+  {
+   "type": "supports",
+   "from": "COL-3",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-4"
+  },
+  {
+   "type": "supports",
+   "from": "COL-4",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-5"
+  },
+  {
+   "type": "supports",
+   "from": "COL-5",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-6"
+  },
+  {
+   "type": "supports",
+   "from": "COL-6",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "COL-7"
+  },
+  {
+   "type": "supports",
+   "from": "COL-7",
+   "to": "F-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "S-2"
+  },
+  {
+   "type": "contains",
+   "from": "B-1",
+   "to": "R-1"
+  },
+  {
+   "type": "supports",
+   "from": "S-1",
+   "to": "F-1"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-1"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-1"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-2"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-2"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-3"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-3"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-4"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-4"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-5"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-5"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-6"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-6"
+  },
+  {
+   "type": "supports",
+   "from": "S-2",
+   "to": "COL-7"
+  },
+  {
+   "type": "supports",
+   "from": "R-1",
+   "to": "COL-7"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "STR-1"
+  },
+  {
+   "type": "supports",
+   "from": "STR-1",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-1"
+  },
+  {
+   "type": "supports",
+   "from": "W-1",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-2"
+  },
+  {
+   "type": "supports",
+   "from": "W-2",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-3"
+  },
+  {
+   "type": "supports",
+   "from": "W-3",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-4"
+  },
+  {
+   "type": "supports",
+   "from": "W-4",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-5"
+  },
+  {
+   "type": "supports",
+   "from": "W-5",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-6"
+  },
+  {
+   "type": "supports",
+   "from": "W-6",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-7"
+  },
+  {
+   "type": "supports",
+   "from": "W-7",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-8"
+  },
+  {
+   "type": "supports",
+   "from": "W-8",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-9"
+  },
+  {
+   "type": "supports",
+   "from": "W-9",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-10"
+  },
+  {
+   "type": "supports",
+   "from": "W-10",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-11"
+  },
+  {
+   "type": "supports",
+   "from": "W-11",
+   "to": "S-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "W-12"
+  },
+  {
+   "type": "supports",
+   "from": "W-12",
+   "to": "S-1"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-1",
+   "to": "W-2"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-2",
+   "to": "W-3"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-3",
+   "to": "W-4"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-4",
+   "to": "W-5"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-5",
+   "to": "W-6"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-6",
+   "to": "W-7"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-7",
+   "to": "W-8"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-8",
+   "to": "W-9"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-9",
+   "to": "W-10"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-10",
+   "to": "W-11"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-11",
+   "to": "W-12"
+  },
+  {
+   "type": "adjacent",
+   "from": "W-12",
+   "to": "W-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-H1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-2"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-3"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-4"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "SP-5"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "SP-H2"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "SP-6"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "SP-7"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "SP-8"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "SP-9"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "DR-1"
+  },
+  {
+   "type": "adjacent",
+   "from": "DR-1",
+   "to": "W-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "WIN-1"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "WIN-2"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "WIN-3"
+  },
+  {
+   "type": "contains",
+   "from": "ST-1",
+   "to": "WIN-4"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "WIN-5"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "WIN-6"
+  },
+  {
+   "type": "contains",
+   "from": "ST-2",
+   "to": "WIN-7"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-01",
+   "to": "W-1"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-01",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-02",
+   "to": "W-2"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-02",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-03",
+   "to": "W-3"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-03",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-04",
+   "to": "W-4"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-04",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-05",
+   "to": "W-5"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-05",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-06",
+   "to": "W-6"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-06",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-07",
+   "to": "W-7"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-07",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-08",
+   "to": "W-8"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-08",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-09",
+   "to": "W-9"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-09",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-10",
+   "to": "W-10"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-10",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-11",
+   "to": "W-11"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-11",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-M-12",
+   "to": "W-12"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-M-12",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-R-01",
+   "to": "R-1"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-R-01",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-T-01",
+   "to": "SP-2"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-T-01",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-01",
+   "to": "SP-1"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-01",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-02",
+   "to": "SP-2"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-02",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-03",
+   "to": "SP-3"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-03",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-04",
+   "to": "SP-4"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-04",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-05",
+   "to": "SP-5"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-05",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-06",
+   "to": "SP-6"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-06",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-07",
+   "to": "SP-6"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-07",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-08",
+   "to": "SP-7"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-08",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-09",
+   "to": "SP-7"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-09",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-10",
+   "to": "SP-8"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-10",
+   "to": "C-1"
+  },
+  {
+   "type": "observes",
+   "from": "SN-X-11",
+   "to": "SP-9"
+  },
+  {
+   "type": "transmits",
+   "from": "SN-X-11",
+   "to": "C-1"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-1"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-3"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-4"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-5"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-6"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-7"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-1",
+   "to": "SP-9"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-1"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-3"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-4"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-5"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-6"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-7"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-2",
+   "to": "SP-9"
+  },
+  {
+   "type": "serves",
+   "from": "N-3",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-3",
+   "to": "SP-4"
+  },
+  {
+   "type": "serves",
+   "from": "N-3",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-4",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-4",
+   "to": "SP-4"
+  },
+  {
+   "type": "serves",
+   "from": "N-4",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-3"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-5"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-6"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-7"
+  },
+  {
+   "type": "serves",
+   "from": "N-5",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-2"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-3"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-4"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-5"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-6"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-7"
+  },
+  {
+   "type": "serves",
+   "from": "N-6",
+   "to": "SP-8"
+  },
+  {
+   "type": "serves",
+   "from": "N-7",
+   "to": "R-1"
+  },
+  {
+   "type": "feeds",
+   "from": "RS-1",
+   "to": "N-1"
+  },
+  {
+   "type": "controls",
+   "from": "C-1",
+   "to": "D-1"
+  },
+  {
+   "type": "controls",
+   "from": "C-1",
+   "to": "D-2"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-1"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-1"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-2"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-2"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-3"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-3"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-4"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-4"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-5"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-5"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-6"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-6"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-7"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-7"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-1",
+   "to": "SP-8"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-2",
+   "to": "SP-8"
+  },
+  {
+   "type": "controls",
+   "from": "C-1",
+   "to": "D-3"
+  },
+  {
+   "type": "actsOn",
+   "from": "D-3",
+   "to": "SP-1"
+  }
+ ],
+ "constitution": {
+  "priorities": [
+   "safety",
+   "health",
+   "comfort",
+   "economy"
+  ],
+  "rules": [
+   {
+    "id": "K1",
+    "kind": "principle",
+    "text": "Keep the loadbearing frame and escape routes in every state; automation may only observe, log and notify."
+   },
+   {
+    "id": "K2",
+    "kind": "principle",
+    "text": "Every event is logged with the element ID and time; lost signal means \"unknown\", never \"normal\"."
+   },
+   {
+    "id": "K3",
+    "kind": "principle",
+    "text": "A replaced module must fit the existing bracket grid and pass the same verification as the original."
+   },
+   {
+    "id": "K4",
+    "kind": "principle",
+    "text": "Keep a shared reserve of spare modules before spending it on a single repair."
+   },
+   {
+    "id": "K5",
+    "kind": "principle",
+    "text": "Every change is a numbered revision accepted only with its verification record."
+   },
+   {
+    "id": "L1",
+    "kind": "limit",
+    "sensorKind": "temperature",
+    "min": 21.0,
+    "max": 23.0
+   },
+   {
+    "id": "L2",
+    "kind": "limit",
+    "sensorKind": "leak",
+    "min": 0,
+    "max": 0
+   }
+  ]
+ },
+ "dna": {
+  "stiffenMaxPercent": 0
+ }
+}

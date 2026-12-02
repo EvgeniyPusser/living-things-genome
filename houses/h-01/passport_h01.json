@@ -1,0 +1,148 @@
+{
+ "id": "1b9cae28-9df7-45bd-b57a-645e5a733876",
+ "version": 3,
+ "updated": "2026-11-26T19:12:56.21302+00:00",
+ "status": "published",
+ "visibility": "public",
+ "data": {
+  "body": "Replaceable panels F-01 to F-12 with a drained cavity.",
+  "type": "hybrid",
+  "frame": "Columns, floors and bracing transfer loads to the foundation. Separate brackets support the facade.",
+  "level": "whole",
+  "links": [
+   {
+    "url": "https://evgeniypusser.github.io/living-building-morphogenesis-v2/",
+    "title": "Morphogenesis of a Living Building v2 (interactive model)"
+   },
+   {
+    "url": "https://evgeniypusser.github.io/living-building-assembly/",
+    "title": "Living Building Assembly (3D model)"
+   },
+   {
+    "url": "https://evgeniypusser.github.io/living-things-v3/results.html",
+    "title": "Living Things V3 recovery experiment: results"
+   },
+   {
+    "url": "https://zenodo.org/records/23012010",
+    "title": "Thermal control transfer: null result (Zenodo)"
+   },
+   {
+    "url": "https://evgeniypusser.github.io/living-things-sim/calc/bench.html",
+    "title": "Thermal resilience bench (calculator)"
+   },
+   {
+    "url": "https://github.com/EvgeniyPusser/living-things-sim/blob/main/paper/short.md",
+    "title": "Thermal control transfer: short paper"
+   }
+  ],
+  "rules": "1. Keep the loadbearing frame and escape routes in every state; automation may only observe, log and notify. 2. Every event is logged with the element ID and time; lost signal means \"unknown\", never \"normal\". 3. A replaced module must fit the existing bracket grid and pass the same verification as the original. 4. Keep a shared reserve of spare modules before spending it on a single repair: in the V3 experiment only branches that retained shared stock could install a bypass after a second impact. 5. Every change is a numbered revision accepted only with its verification record.",
+  "stage": "concept",
+  "title": "Living House H-01",
+  "author": "Evgenii Bogomazov-Pusser",
+  "claims": [
+   {
+    "role": "",
+    "proof": "Planned: spray test on a mock-up of joint F-04 before and after replacing the seal, with the M-04 and R-01 log. Related computational evidence (not of H-01): Living Things V3, 500 paired runs comparing repair strategies after a second impact; structural regeneration study on a truss model.",
+    "effect": "The leak is detected before visible damage, and the joint is restored without dismantling the frame or neighbouring panels.",
+    "limits": "Concept stage; the spray test is planned, not performed. Covers water ingress at joints of non-loadbearing facade panels only. Suspected damage to the loadbearing frame is handled by a separate emergency plan.",
+    "evidence": "author",
+    "feedback": "Planned: after the repair, the controller compares M-04 readings during a repeat spray test with the dry baseline and records the return to normal. Loss of signal marks the panel state as unknown.",
+    "property": "recovery",
+    "mechanism": "Moisture sensor M-04 behind the lower joint of facade panel F-04 and rain sensor R-01 report to a local controller, which logs each event with the panel ID and time. A maintenance specialist replaces the seal or the F-04 cassette on the same bracket grid."
+   },
+   {
+    "role": "",
+    "proof": "Planned: event log of M-04, R-01 and T-01 during the spray test and during simulated sensor loss. The sensor network and repair scenario are shown in the Living Building Assembly 3D model.",
+    "effect": "The house knows which panel or room deviates from its normal state and when, and marks a function as unknown instead of reporting it as normal when a signal is lost.",
+    "limits": "Concept stage. Only the channels listed in the minimum sensor set are observed; other functions need their own sensors. Diagnosis is not performed for the loadbearing frame.",
+    "evidence": "author",
+    "feedback": "Planned: each logged deviation is checked against an inspection on site; the owner dashboard shows the reading and verification status.",
+    "property": "diagnosis",
+    "mechanism": "Moisture sensors behind each lower panel joint, rain sensor R-01 and room temperature sensor T-01 report to a local controller, which checks signal quality and logs readings with the element ID and time. The gateway also logs loss of contact with any sensor."
+   },
+   {
+    "role": "",
+    "proof": "Planned: thermostat log of excursions and return times. Related computational evidence: reduced three-capacity thermal model calibrated against BuilDa (2 % on heat demand, 0.23 K on mean indoor temperature) used for a 72-hour heating-failure study (Zenodo record 23012010).",
+    "effect": "Indoor temperature is kept within the set range, and an outage of the external supply does not erase the record of the house state.",
+    "limits": "Concept stage. Regulation covers indoor temperature and the operation of the gateway; the fallback heating mode is defined by the heating design. Backup runtime is to be calculated.",
+    "evidence": "author",
+    "feedback": "Planned: the controller logs each excursion out of range and the time to return; if T-01 fails, the loss of observation is logged and the owner is notified.",
+    "property": "regulation",
+    "mechanism": "The thermostat compares T-01 with the room setpoint, requests heat and verifies that the temperature returns to range. Ventilation and the gateway run on the building board E-01; backup power keeps the gateway and local log running."
+   },
+   {
+    "role": "",
+    "proof": "Planned: review of the Constitution and damage scenarios after each event. Related computational evidence: in Living Things V3, 372 of 500 branches that retained shared stock were in service at step 8, against none that had spent it.",
+    "effect": "Local damage and repairs never compromise the loadbearing structure or the ability of occupants to leave the building.",
+    "limits": "Concept stage. The emergency plan for frame damage is outside the automatic functions and relies on the responsible specialist.",
+    "evidence": "author",
+    "feedback": "Planned: every authorised intervention is recorded with the revision of the Constitution in force; damage scenarios are reviewed after each event.",
+    "property": "preservation",
+    "mechanism": "The house Constitution fixes what must be kept in any state: the loadbearing frame and escape routes. Automation may only notify and log; panel work is authorised by a maintenance specialist, and suspected frame damage triggers a separate emergency plan with restricted access."
+   },
+   {
+    "role": "",
+    "proof": "Related computational evidence: in Morphogenesis of a Living Building v2, removing two cells is reported by connected sensors and the same rules form a bypass that restores the specified function without rebuilding the original footprint (31 automated tests pass). Planned: re-verification of each replaced module.",
+    "effect": "The building envelope can change with new needs, climate or use while the structure and the record of the house remain continuous.",
+    "limits": "Concept stage. Adaptation is limited to modules compatible with the existing bracket grid; changes of use require the owner and engineer to reassess requirements.",
+    "evidence": "author",
+    "feedback": "Planned: each transition between revisions is accepted only after the repeated verification tests of the replaced module.",
+    "property": "adaptation",
+    "mechanism": "Facade panels sit on a common bracket grid, so a module can be replaced by a compatible one (for example, the opaque F-04 cassette by another module in revision R02) without changing the frame or service boundaries. The new module gets a new ID, its sensor is reconnected and verification is repeated."
+   },
+   {
+    "role": "",
+    "proof": "Related computational evidence: transfer of control policies between buildings, 200 targets and 40 sources across 19 climates (Zenodo record 23012010): no similarity measure predicted the value of a transfer; a source tended to be good or bad for all targets. Planned: revision register with verification records.",
+    "effect": "Experience gathered in operation (events, repairs, verified revisions) passes to the next owner and to the next buildings instead of being lost.",
+    "limits": "Concept stage. Transfer of rules to other buildings is described, not yet demonstrated.",
+    "evidence": "author",
+    "feedback": "Planned: a new revision is accepted only with its verification record; the register of reusable modules is checked when modules are reused.",
+    "property": "inheritance",
+    "mechanism": "Every change is issued as a numbered revision of the model and of the Constitution. On a change of owner, the technical history is handed over and access rights are reviewed; on disassembly, a register of reusable modules is drawn up."
+   }
+  ],
+  "changes": "R01: first public version, concept stage. License CC BY 4.0.",
+  "control": "The thermostat compares T-01 to the room setpoint, requests heat and verifies that temperature returns to range. If T-01 fails, the local controller logs the loss and notifies the owner. The heating design defines the fallback mode.",
+  "details": {
+   "buildings": {
+    "loads": "Load path: floor slabs → columns and bracing → foundation. Facade panels are non-loadbearing and hang on separate brackets; wind load on the fasteners is to be calculated. No structural calculation has been made yet; frame and fastener calculations are part of the verification package.",
+    "climate": "Indoor temperature is kept within a range around the room setpoint, to be fixed in the heating design. The cavity behind each facade joint should stay dry; any moisture reading is an event. Thermal resilience during a heating failure is being studied on a calibrated reduced model (72-hour outage at the coldest window of the year).",
+    "constitution": "Keep the loadbearing frame and escape routes available. Automation may notify and log deviations. A maintenance specialist authorises panel work. Suspected frame damage triggers a separate emergency plan.",
+    "projectBrief": "H-01 · a two-storey single-family dwelling. The scope includes the building, facade panels F-01 to F-12, onsite services and site-boundary interfaces. Stage: concept.",
+    "selfRecovery": "The house detects the deviation and keeps its history. The maintenance team replaces the seal or F-04 cassette. After the leak test, the controller records the return to normal. Resources include a spare assembly and access.",
+    "lifecyclePlan": "Commissioning: check sensors and record the baseline revision. Operation: scheduled and event-driven inspection. Upgrade or repurposing: owner and engineer approval, reassess changed requirements and issue a new revision. Disassembly: inventory reusable modules.",
+    "morphogenesis": "R01 → R02: replace the opaque F-04 cassette with a compatible module on the same bracket grid. Update its ID, reconnect the sensor and repeat verification. The frame and service boundaries stay intact.",
+    "nervousSystem": "M-04 and R-01 → local controller → signal quality check → log with panel ID and timestamp → notification. Loss of communication marks the panel state unknown and leaves the log onsite.",
+    "supplyProject": "Service entry → board E-01 → ventilation, gateway and sensors. Backup powers the gateway and local log. Attach the water and isolation diagram, load schedule and backup runtime calculation.",
+    "homeostasisMap": "F-04 seal: dry joint → moisture → inspect and replace the seal → pass the repeat test. T-01 temperature: in range → below lower bound → request heat → return to range. Signal loss marks the function state unknown.",
+    "minimumSensors": "F-04 scenario: M-04 detects moisture behind the joint (dry/wet), R-01 detects rain (yes/no), and the gateway detects loss of contact with either sensor. Demo interval: 60 s. Other functions need their own channels.",
+    "ownerInterface": "The local dashboard gives the owner the F-04 ID, timestamp, sensor reading and verification status. The owner acknowledges it and the specialist closes the event after testing. Constitution changes are versioned.",
+    "spatialProject": "H-01-R01.ifc · planned file. Units: mm. Origin: intersection of axes A/1 at finished floor level. Show both storeys, frame, facade, plant zone and service routes.",
+    "damageScenarios": "Local moisture: inspect F-04. Loss of several adjacent signals: check their gateway and supply. Collapse or suspected loss of capacity: restrict access and hand over to the responsible specialist.",
+    "structureProject": "Load path: floor → columns and bracing → foundation. F-04 is a replaceable non-loadbearing panel on brackets. Attach plan and section A-01, detail F-04, frame and fastener wind-load calculations.",
+    "verificationPack": "R01: F-04 joint mock-up, M-04/R-01 log and spray test before and after replacement. Success: detect the event and pass the repeat test without ingress. The test is planned. Attach the model, calculations and protocol after saving the draft.",
+    "ownerConstitution": "Occupants see alerts relevant to their safety. The house monitors, logs and regulates within agreed bounds. The owner approves costs, configuration changes and new rules. A specialist confirms F-04 work and return to service. During disputes, safety requirements and the current revision remain in effect. Service access is limited to the work order. Ownership transfer includes technical history and a review of access rights.",
+    "homeostasisControl": "The thermostat compares T-01 to the room setpoint, requests heat and verifies that temperature returns to range. If T-01 fails, the local controller logs the loss and notifies the owner. The heating design defines the fallback mode.",
+    "environmentInterface": "Inputs: rain, outdoor humidity and external power availability. Outputs: water drainage, heat exchange and energy consumption. Rain readings help interpret moisture behind the panel."
+   }
+  },
+  "domains": [
+   "buildings"
+  ],
+  "license": "CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/",
+  "sensors": "A moisture sensor behind each lower panel joint. Records carry the panel ID.",
+  "sources": "Concept and studies by Evgenii Bogomazov-Pusser (ORCID 0009-0004-7834-1486): manuscript \"Living Things: Toward a Civilization of Self-Maintaining and Evolving Technological Objects\"; Morphogenesis of a Living Building (computational model v2); Living Building Assembly (3D model); Living Things V3 recovery experiment; \"Source selection does not survive a wider population\" (thermal control transfer, Zenodo record 23012010); manuscript \"From Self-Healing to Structural Regeneration\" (computational study). Links are listed below.",
+  "networks": "The building panel powers the gateway and sensors. The gateway keeps a local connectivity log.",
+  "transfer": "Rules 1–3 and 5 transfer to buildings with a modular non-loadbearing envelope on a common bracket grid, a sensor at each joint and a local log. Transfer of learned control settings between buildings must be verified on the receiving building: in a study of 200 targets across 19 climates, similarity between buildings did not predict whether a transferred control policy helped.",
+  "conditions": "Site and climate are not yet fixed. Normal operation assumes available external power; during an outage the backup supply keeps the gateway and local log running. Automatic functions only observe, log, notify and regulate within agreed limits; structural decisions stay with the responsible specialist.",
+  "interfaces": "Inputs: rain, outdoor humidity, outdoor temperature, external power, water supply. Outputs: drained rainwater, heat exchange with the environment, energy consumption. Data: owner dashboard (element ID, time, reading, verification status), notifications, technical history handed over on change of owner. Service access by request only.",
+  "subsystems": "Heating with a room thermostat (T-01); mechanical ventilation; building board E-01 with backup supply for the gateway and local log; water supply with isolation devices; local controller and gateway that keep the event log and send notifications; replaceable facade cassettes F-01 to F-12. People act as part of the system: the owner acknowledges events, and a maintenance specialist performs and closes repairs.",
+  "composition": "Building H-01: loadbearing frame (foundation, columns, floor slabs, bracing) → separate facade brackets → replaceable non-loadbearing panels F-01 to F-12 with a drained cavity. Services: entry → board E-01 → heating, ventilation, gateway and sensors; water network with isolation devices. Nervous system: moisture sensor behind the lower joint of each panel (M-01…M-12), rain sensor R-01, room temperature sensor T-01 → local controller → event log keyed by element ID → owner dashboard and notifications.",
+  "description": "A two-storey building concept. A damaged facade panel can be replaced individually, and moisture sensors are intended to detect leaks. H-01 · a two-storey single-family dwelling. The scope includes the building, facade panels F-01 to F-12, onsite services and site-boundary interfaces. Stage: concept.",
+  "organization": "Living Things",
+  "recoveryPlan": "Locate the panel in the log, inspect the joint, replace the seal or panel, and repeat the leak test.",
+  "dataProcedure": "In a mock-up, apply water to joint F-04, log the sensor response, replace the seal, and repeat the test.",
+  "characteristics": "Two-storey single-family dwelling, concept stage. Model units: mm; origin at the intersection of axes A/1 at finished floor level (planned file H-01-R01.ifc). Facade: 12 replaceable panels on a common bracket grid. Sensor polling in the demonstration: 60 s. Materials, dimensions and the floor area are not yet fixed and will be defined in revision R01 of the model."
+ },
+ "url": "https://portal.living-things.org/#/passport/1b9cae28-9df7-45bd-b57a-645e5a733876"
+}
