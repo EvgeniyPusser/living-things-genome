@@ -1,235 +1,309 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="ru" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Living Things — Genome of A58</title>
+<title>Living Things — Геном A58 (Cloud DNA)</title>
 <style>
   :root { --bg:#101216; --panel:#171a20; --line:#2a2f38; --text:#e4e6ea; --muted:#8f96a3;
-    --pub:#58ba6c; --fit:#7fb2ff; --cho:#e0b45c; --bad:#e06464;
+    --data:#58ba6c; --norm:#7fb2ff; --fitted:#b48cff; --chosen:#e0b45c; --unknown:#e06464;
     --s0:#8f96a3; --s1:#58ba6c; --s2:#e0b45c; --s3:#7fb2ff; }
   [data-theme="light"] { --bg:#f6f5f1; --panel:#fff; --line:#dcd9d1; --text:#1d1f23; --muted:#646a74;
-    --pub:#2f8f46; --fit:#2b6fd6; --cho:#a8741a; --bad:#c03b3b;
+    --data:#2f8f46; --norm:#2b6fd6; --fitted:#7a4cc2; --chosen:#a8741a; --unknown:#c03b3b;
     --s0:#646a74; --s1:#2f8f46; --s2:#a8741a; --s3:#2b6fd6; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; }
-  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
-    display:flex; gap:16px; align-items:center; padding:10px 24px; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; padding:10px 24px; flex-wrap:wrap; }
   header b { flex:1; }
-  button { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:5px 11px; font:inherit; font-size:14px; cursor:pointer; }
+  button, select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  button.primary { background:#2c5a38; border-color:#3b7a4b; color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
   button.on { border-color:var(--text); }
-  main { max-width:1060px; margin:0 auto; padding:24px; }
-  h1 { font-size:32px; line-height:1.2; margin:8px 0 10px; }
-  h2 { font-size:22px; margin:0 0 8px; }
-  section { border-top:1px solid var(--line); padding:28px 0; }
-  p { max-width:800px; }
-  .muted, .note { color:var(--muted); }
-  .note { font-size:13px; }
-  .draft { display:inline-block; border:1px solid var(--cho); color:var(--cho); border-radius:4px; padding:2px 8px; font-size:13px; }
-  .chain { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:14px 0; }
-  .chain span { border:1px solid var(--line); background:var(--panel); border-radius:6px; padding:6px 12px; }
-  .card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:16px; overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:14px; }
-  th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--line); vertical-align:top; }
+  main { max-width:1100px; margin:0 auto; padding:20px 24px 40px; }
+  h1 { font-size:30px; margin:6px 0 4px; } h2 { font-size:21px; margin:0 0 8px; } h3 { font-size:16px; margin:14px 0 6px; }
+  .sub { color:var(--muted); margin:0 0 14px; }
+  section { border-top:1px solid var(--line); padding:24px 0; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:14px 16px; overflow-x:auto; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:18px; } @media (max-width:860px){ .grid2{grid-template-columns:1fr;} }
+  table { border-collapse:collapse; width:100%; font-size:13.5px; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
   th { color:var(--muted); font-weight:600; }
-  .mono { font:13px ui-monospace,Consolas,monospace; }
-  .tag { display:inline-block; font-size:11px; border-radius:3px; padding:0 5px; margin-left:4px; border:1px solid; }
-  .published { color:var(--pub); border-color:var(--pub); }
-  .fitted { color:var(--fit); border-color:var(--fit); }
-  .chosen { color:var(--cho); border-color:var(--cho); }
-  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
-  @media (max-width:820px) { .grid2 { grid-template-columns:1fr; } }
+  .mono { font:12.5px ui-monospace,Consolas,monospace; }
+  .muted, .note { color:var(--muted); } .note { font-size:13px; }
+  .st { display:inline-block; font-size:11px; padding:0 6px; border-radius:3px; border:1px solid; white-space:nowrap; }
+  .st.data{color:var(--data);border-color:var(--data)} .st.norm{color:var(--norm);border-color:var(--norm)}
+  .st.fitted{color:var(--fitted);border-color:var(--fitted)} .st.chosen{color:var(--chosen);border-color:var(--chosen)}
+  .st.unknown{color:var(--unknown);border-color:var(--unknown)}
+  .bars { display:flex; height:22px; border-radius:4px; overflow:hidden; margin:8px 0; }
+  .bars div { height:100%; }
+  .controls { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:12px 0; }
+  .exp { max-height:260px; overflow:auto; font:12.5px/1.6 ui-monospace,Consolas,monospace; }
+  .exp div { border-bottom:1px solid var(--line); padding:2px 0; }
   canvas { width:100%; height:auto; display:block; background:var(--panel); border:1px solid var(--line); border-radius:6px; }
-  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:8px 0; }
-  .sw { display:inline-block; width:12px; height:12px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
-  .big { font-size:22px; font-weight:600; }
-  .lack td:first-child { color:var(--bad); }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--muted); margin:6px 0; }
+  .sw { display:inline-block; width:11px; height:11px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
+  .big { font-size:20px; font-weight:600; }
+  .hier { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .hier span { border:1px solid var(--line); border-radius:5px; padding:4px 10px; background:var(--panel); }
+  .gauge { height:10px; background:var(--line); border-radius:5px; overflow:hidden; } .gauge div { height:100%; }
 </style>
 </head>
 <body>
 <header>
-  <b>Living Things · Genome</b>
-  <button id="langBtn"></button>
-  <button id="themeBtn"></button>
+  <b>Living Things · Cloud DNA</b>
+  <button id="langBtn"></button><button id="themeBtn"></button>
 </header>
 <main>
-  <span class="draft" data-t="draft"></span>
   <h1 data-t="title"></h1>
-  <p data-t="intro"></p>
-  <div class="chain" id="chain"></div>
-  <p class="note" id="calib"></p>
+  <p class="sub" data-t="subtitle"></p>
 
+  <!-- ================= Геном: создать и воплотить ================= -->
   <section>
-    <h2 data-t="genesH"></h2>
-    <p data-t="genesP"></p>
-    <div class="legend">
-      <span><span class="tag published">published</span> <span data-t="pub"></span></span>
-      <span><span class="tag fitted">fitted</span> <span data-t="fit"></span></span>
-      <span><span class="tag chosen">chosen</span> <span data-t="cho"></span></span>
+    <h2 data-t="genomeH"></h2>
+    <div class="controls">
+      <button class="primary" id="createBtn" data-t="create"></button>
+      <button id="embodyBtn" disabled data-t="embody"></button>
+      <label class="muted"><span data-t="laneL"></span> <select id="laneSel"></select></label>
+      <label class="muted"><span data-t="fateL"></span> <select id="fateSel"></select></label>
     </div>
-    <div class="card"><table id="genes"></table></div>
-    <p class="note" id="blind"></p>
+    <div class="grid2">
+      <div class="card">
+        <table id="passport"></table>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0" data-t="stateH"></h3>
+        <div class="note" data-t="stateNote"></div>
+        <div id="state"></div>
+      </div>
+    </div>
+    <h3 data-t="hierH"></h3>
+    <div class="hier" id="hier"></div>
+    <h3 data-t="expH"></h3>
+    <div class="card exp" id="exp"></div>
   </section>
 
+  <!-- ================= База генов ================= -->
+  <section>
+    <h2 data-t="dbH"></h2>
+    <div class="bars" id="statusBar"></div>
+    <div class="legend" id="statusLegend"></div>
+    <div class="controls">
+      <select id="famSel"></select><select id="stSel"></select>
+      <label class="muted"><input type="checkbox" id="modelOnly"> <span data-t="modelOnly"></span></label>
+    </div>
+    <div class="card" style="max-height:520px;overflow:auto"><table id="genes"></table></div>
+    <p class="note" id="srcNote"></p>
+  </section>
+
+  <!-- ================= Судьбы ================= -->
   <section>
     <h2 data-t="fatesH"></h2>
-    <p data-t="fatesP"></p>
+    <p class="note" data-t="fatesNote"></p>
     <div class="legend" id="fateLegend"></div>
     <div class="grid2">
-      <div><canvas id="crackChart" width="500" height="280"></canvas><p class="note" data-t="crackNote"></p></div>
-      <div><canvas id="stoneChart" width="500" height="280"></canvas><p class="note" data-t="stoneNote"></p></div>
+      <div><canvas id="chartR" width="520" height="280"></canvas><p class="note" data-t="chartRNote"></p></div>
+      <div><canvas id="chartL" width="520" height="280"></canvas><p class="note" data-t="chartLNote"></p></div>
     </div>
-    <div class="card" style="margin-top:16px"><table id="fates"></table></div>
-    <p class="note" data-t="levelsNote"></p>
+    <div class="card" style="margin-top:14px"><table id="fateTable"></table></div>
+    <h3 data-t="mapH"></h3>
+    <canvas id="mapCanvas" width="1000" height="90"></canvas>
+    <p class="note" data-t="mapNote"></p>
   </section>
 
+  <!-- ================= Варианты ================= -->
   <section>
-    <h2 data-t="netH"></h2>
-    <p data-t="netP"></p>
-    <div class="legend" id="netButtons"></div>
-    <canvas id="netChart" width="1000" height="260"></canvas>
-    <p class="note" id="netNote"></p>
-  </section>
-
-  <section>
-    <h2 data-t="lackH"></h2>
-    <div class="card"><table class="lack" id="lack"></table></div>
-    <p data-t="lackP"></p>
+    <h2 data-t="varH"></h2>
+    <div class="grid2">
+      <div class="card"><h3 style="margin-top:0" data-t="steelH"></h3><table id="steelTable"></table><p class="note" data-t="steelNote"></p></div>
+      <div class="card"><h3 style="margin-top:0" data-t="ageH"></h3><table id="ageTable"></table><p class="note" data-t="ageNote"></p></div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3 style="margin-top:0" data-t="tempH"></h3><table id="tempTable"></table></div>
   </section>
 
   <p class="note" data-t="foot"></p>
 </main>
 
 <script src="data.js"></script>
+<script src="js/cloudDNA.js"></script>
 <script>
 "use strict";
-const D = window.A58;
-const $ = (id) => document.getElementById(id);
-const root = document.documentElement;
-let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lt-lang") || "en";
+const D = window.A58, $ = (id) => document.getElementById(id), root = document.documentElement;
+let lang = new URLSearchParams(location.search).get("lang") || localStorage.getItem("lt-lang") || "ru";
 let theme = localStorage.getItem("lt-theme") || "dark";
 const css = (n) => getComputedStyle(root).getPropertyValue(n).trim();
+const ru = () => lang === "ru";
+const L = (o) => (o && typeof o === "object" ? o[lang] : o);
 
-const TXT = {
-  draft: ["Draft — results depend on two calibration numbers", "Черновик — выводы зависят от двух калибровочных чисел"],
+const T = {
   title: ["Genome of the A58 self-healing asphalt section", "Геном самозаживляющегося участка A58"],
-  intro: ["A real object, its passport compiled from open publications, and the genome built from that passport. The genome can be run: it answers what happens to the section under different decisions about when to heat it.",
-          "Реальный объект, его паспорт по открытым публикациям и геном, построенный из этого паспорта. Геном можно запустить: он отвечает, что будет с участком при разных решениях, когда его греть."],
-  chain: [["Passport", "Genome", "Run", "Fates", "Hierarchy"], ["Паспорт", "Геном", "Запуск", "Судьбы", "Иерархия"]],
-  genesH: ["Genes taken from the passport", "Гены из паспорта"],
-  genesP: ["Each gene is a rule with numbers, its passport fields and its evidence level. Genes never change during the life of the section — only their effect does.",
-           "Каждый ген — правило с числами, полями паспорта и уровнем доказанности. Гены не меняются за жизнь участка — меняется только их проявление."],
-  pub: ["from a publication", "из публикации"], fit: ["fitted by calibration", "подобрано калибровкой"], cho: ["chosen by us, no data", "выбрано нами, данных нет"],
-  fatesH: ["Four fates of the same section", "Четыре судьбы одного участка"],
-  fatesP: ["Same genome, same random seed — only the rule for when to heat differs. S3 needs crack sensors, which A58 does not have: it shows what a nervous system would give the road.",
-           "Тот же геном, то же зерно случайности — отличается только правило, когда греть. S3 требует датчиков трещин, которых у A58 нет: она показывает, что дала бы дороге нервная система."],
-  crackNote: ["Micro-cracks (mean over 10 pieces). Dashed: threshold where stones start to come loose.", "Микротрещины (среднее по 10 кускам). Пунктир: порог, после которого камни начинают вылетать."],
-  stoneNote: ["Stone loss. Dashed: end of life — resurfacing. Heating never brings stones back.", "Потеря камней. Пунктир: конец жизни — перекладка. Прогрев камни не возвращает."],
-  levelsNote: ["Closure days and CO₂ use numbers chosen by us (3 days and 1 unit per resurfacing, 0.5 day and 0.05 unit per heating) — only for comparing fates.",
-               "Дни закрытия и CO₂ считаются по выбранным нами числам (3 дня и 1 единица на перекладку, 0,5 дня и 0,05 единицы на прогрев) — только для сравнения судеб."],
-  netH: ["A network of 200 sections built in the same year", "Сеть из 200 участков, построенных в один год"],
-  netP: ["Each section has its own inner chaos (its own seed). Bars show how many resurfacings fall in each year over 50 years. One rule for all → synchrony → waves of works (Overall Picture §10).",
-         "У каждого участка свой внутренний хаос (своё зерно). Столбцы — сколько перекладок приходится на каждый год за 50 лет. Одно правило на всех → синхронность → волны работ («ОБЩАЯ КАРТИНА» §10)."],
-  lackH: ["What A58 lacks — and what it means", "Чего у A58 нет — и что это значит"],
-  lackP: ["A58 is a body that can heal, but without a nervous system and without its own decision. Living Things proposes exactly what is missing: crack sensors → records → the decision “time to heat” → experience passed on to the next roads.",
-          "A58 — тело, способное заживать, но без нервной системы и без своего решения. Living Things предлагает ровно недостающее: датчики трещин → записи → решение «пора греть» → передача опыта следующим дорогам."],
-  foot: ["Object created by TU Delft (E. Schlangen's group) with Breijn-Heijmans, SGS-Intron and Rijkswaterstaat. Compiled from open publications by Evgenii Bogomazov-Pusser; the authors have not reviewed it. Results are model outputs from run.py.",
-         "Объект создан TU Delft (группа Э. Схлангена) с Breijn-Heijmans, SGS-Intron и Rijkswaterstaat. Составлено по открытым публикациям Евгением Богомазовым-Пуссером; авторы не проверяли. Результаты — вывод модели run.py."],
+  subtitle: ["Cloud DNA built from real sources: Liu's thesis (TU Delft), Rijkswaterstaat norms and reports. Every gene shows where its number comes from.", "Cloud DNA, построенный из реальных источников: диссертация Лю (TU Delft), нормы и отчёты Rijkswaterstaat. У каждого гена видно, откуда число."],
+  genomeH: ["Genome and embodiment", "Геном и воплощение"],
+  create: ["Create genome from passport", "Создать геном из паспорта"],
+  embody: ["Embody (activate fate)", "Воплотить (активировать судьбу)"],
+  laneL: ["Lane", "Полоса"], fateL: ["Fate", "Судьба"],
+  stateH: ["State of the individual (fate)", "Состояние особи (судьба)"],
+  stateNote: ["Core genes do not change. Fate changes only the state of the cells.", "Гены core не меняются. Судьба меняет только состояние клеток."],
+  hierH: ["Hierarchy", "Иерархия"],
+  expH: ["Accumulated experience — every event, nothing is dropped", "Накопленный опыт — все события, без отбора"],
+  dbH: ["Gene base", "База генов"],
+  modelOnly: ["only genes used in the life model", "только гены, участвующие в модели жизни"],
+  fatesH: ["Four fates of the real section (steel 4 %, 85 °C)", "Четыре судьбы реального участка (сталь 4 %, 85 °C)"],
+  fatesNote: ["Same genome and same inner chaos; only the rule for when to heat differs. S3 needs crack sensors that A58 does not have.", "Тот же геном и тот же внутренний хаос; отличается только правило, когда греть. S3 требует датчиков трещин, которых у A58 нет."],
+  chartRNote: ["Right lane: stone loss over years. Dashed — resurfacing.", "Правая полоса: потеря камней по годам. Пунктир — перекладка."],
+  chartLNote: ["Left lane: stone loss over years.", "Левая полоса: потеря камней по годам."],
+  mapH: ["Inner chaos: 400 cells of 1 m at the end of life (right lane, S1)", "Внутренний хаос: 400 клеток по 1 м в конце жизни (правая полоса, S1)"],
+  mapNote: ["Each column is one metre of the lane; darker red — more stones lost. One genome, different places age differently.", "Каждый столбик — один метр полосы; темнее красный — больше потеряно камней. Один геном, а места стареют по-разному."],
+  varH: ["Variants of the genome", "Варианты генома"],
+  steelH: ["Steel: 0 % / 4 % (embodied) / 8 % (planned) — layer life, years", "Сталь: 0 % / 4 % (воплощено) / 8 % (задумано) — срок слоя, лет"],
+  steelNote: ["The steel effect is small here because how particle-loss resistance (Cantabro) turns into years on the road is not known — an open question.", "Влияние стали здесь мало, потому что неизвестно, как стойкость к выкрашиванию (Cantabro) переходит в годы на дороге — открытый вопрос."],
+  ageH: ["Share of damage from ageing (gene M.13, chosen) — years", "Доля повреждения от старения (ген M.13, выбрано) — лет"],
+  ageNote: ["Heating heals micro-damage but not ageing. The authors' claim “+50–100 %” fits a share of about 0.33 or less.", "Прогрев лечит микроповреждения, но не старение. Утверждению авторов «+50–100 %» соответствует доля около 0,33 и меньше."],
+  tempH: ["Heating temperature for fate S3 — years", "Температура прогрева для судьбы S3 — лет"],
+  foot: ["Object created by TU Delft (E. Schlangen's group) with Heijmans-Breijn and Rijkswaterstaat. Compiled from open publications by Evgenii Bogomazov-Pusser; the authors have not reviewed it. Results are model outputs (run.py), not measurements.", "Объект создан TU Delft (группа Э. Схлангена) с Heijmans-Breijn и Rijkswaterstaat. Составлено по открытым публикациям Евгением Богомазовым-Пуссером; авторы не проверяли. Результаты — вывод модели (run.py), не измерения."],
 };
-const t = (k) => TXT[k][lang === "ru" ? 1 : 0];
-const L = (o) => (typeof o === "object" ? o[lang] : o);
-const FATE_COLORS = { S0: "--s0", S1: "--s1", S2: "--s2", S3: "--s3" };
-let netKey = "S1";
+const t = (k) => T[k][ru() ? 1 : 0];
+const STATUS = {
+  data: ["data", "данные"], norm: ["norm (not measured on A58)", "норма (не замер A58)"],
+  fitted: ["fitted", "подобрано"], chosen: ["chosen by us", "выбрано нами"], unknown: ["unknown", "неизвестно"],
+};
+const FATE_COL = { S0: "--s0", S1: "--s1", S2: "--s2", S3: "--s3" };
+const LANE_NAME = { right: ["right (heavy)", "правая (тяжёлая)"], left: ["left", "левая"] };
 
-function render() {
+let genome = null, embodied = false, playTimer = null, playIdx = 0, experience = [];
+
+function renderStatic() {
   root.lang = lang; root.dataset.theme = theme;
   document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
-  $("langBtn").textContent = lang === "en" ? "Русский" : "English";
-  $("themeBtn").textContent = theme === "dark" ? (lang === "ru" ? "Светлая" : "Light") : (lang === "ru" ? "Тёмная" : "Dark");
-  $("chain").innerHTML = t("chain").map((s) => `<span>${s}</span>`).join(" → ");
-  const c = D.calibration;
-  $("calib").innerHTML = lang === "ru"
-    ? `Калибровка: без прогрева слой живёт <b>${c.baseline_years} лет</b> (средний срок пористого асфальта по Rijkswaterstaat); прогрев раз в год даёт <b>×${c.gain}</b> (верхняя граница утверждения авторов «+50–100 %»). Подобрано: рост трещин ${c.growth.toFixed(4)} в год, прогрев закрывает ${(c.efficiency * 100).toFixed(0)} % трещин.`
-    : `Calibration: without heating the layer lives <b>${c.baseline_years} years</b> (average for porous asphalt, Rijkswaterstaat); yearly heating gives <b>×${c.gain}</b> (upper bound of the authors' claim “+50–100 %”). Fitted: crack growth ${c.growth.toFixed(4)} per year, heating closes ${(c.efficiency * 100).toFixed(0)} % of cracks.`;
-
-  // Genes table
-  const kindName = { body: ["body", "тело"], behaviour: ["behaviour", "поведение"], limit: ["limit", "предел"], failure: ["failure", "провал"] };
-  $("genes").innerHTML = `<tr><th></th><th>${lang === "ru" ? "Вид" : "Kind"}</th><th>${lang === "ru" ? "Правило" : "Rule"}</th><th>${lang === "ru" ? "Числа" : "Numbers"}</th><th>${lang === "ru" ? "Поля паспорта" : "Passport fields"}</th><th>${lang === "ru" ? "Доказанность" : "Evidence"}</th></tr>` +
-    D.genome.genes.map((g) => {
-      const params = Object.entries(g.params).map(([k, p]) =>
-        `<div class="mono">${k} = ${+p.value.toFixed(4)} ${p.unit}<span class="tag ${p.status}">${p.status}</span></div>`).join("") || "—";
-      return `<tr><td class="mono">${g.id}</td><td>${kindName[g.kind][lang === "ru" ? 1 : 0]}</td><td>${L(g.text)}</td><td>${params}</td><td class="mono">${g.passport_fields.join(", ")}</td><td>${g.evidence}</td></tr>`;
-    }).join("");
-  $("blind").innerHTML = (lang === "ru" ? "<b>Слепота генов</b> (что не измерялось — передаётся вместе с генами): " : "<b>Blindness</b> (what was not measured — travels with the genes): ") + D.genome.blindness.join("; ") +
-    `<br><span class="mono">fingerprint ${D.genome.fingerprint.slice(0, 16)}…</span>`;
-
-  // Fate legend
-  $("fateLegend").innerHTML = Object.entries(D.fates).map(([k, f]) =>
-    `<span><span class="sw" style="background:var(${FATE_COLORS[k]})"></span>${k} · ${L(f.name)}</span>`).join("");
-
-  // Fates table
-  const h = lang === "ru"
-    ? ["Судьба", "Срок слоя, лет", "Прогревов за жизнь слоя", "За 50 лет: перекладок", "За 50 лет: прогревов", "Дней закрытия", "CO₂, усл. ед."]
-    : ["Fate", "Layer life, years", "Heatings in that life", "50 years: resurfacings", "50 years: heatings", "Closure days", "CO₂, units"];
-  $("fates").innerHTML = `<tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr>` +
-    Object.entries(D.fates).map(([k, f]) =>
-      `<tr><td><span class="sw" style="background:var(${FATE_COLORS[k]})"></span>${k} · ${L(f.name)}</td><td class="big">${f.years}</td><td>${f.heatings}</td><td>${f.over50.resurfacings}</td><td>${f.over50.heatings}</td><td>${f.levels.closure_days}</td><td>${f.levels.co2_units}</td></tr>`).join("");
-
-  // Lacks
-  const lack = lang === "ru"
-    ? [["Постоянных датчиков", "Опыт участка не оцифрован → не наследуется. Наследуются только лабораторные гены."],
-       ["Капсулы (местного ядра)", "«Когда греть» решает человек по календарю: S1/S2, а не S3."],
-       ["Своего вещества для ремонта", "Энергию приносят снаружи (машина). Вылетевший камень не вернуть (G8)."]]
-    : [["Permanent sensors", "The section's experience is not digitised → not inherited. Only laboratory genes are inherited."],
-       ["A capsule (local core)", "“When to heat” is decided by people on a calendar: S1/S2, not S3."],
-       ["Its own material for repair", "Energy is brought from outside (the machine). A lost stone cannot return (G8)."]];
-  $("lack").innerHTML = lack.map(([a, b]) => `<tr><td>${a}</td><td>${b}</td></tr>`).join("");
-
-  drawCurves("crackChart", 1, D.genome.genes.find((g) => g.id === "G4").params.crack_threshold.value, 1.0);
-  drawCurves("stoneChart", 2, D.genome.genes.find((g) => g.id === "G10").params.stone_threshold.value, 0.25);
-  drawNetwork();
+  $("langBtn").textContent = ru() ? "English" : "Русский";
+  $("themeBtn").textContent = theme === "dark" ? (ru() ? "Светлая" : "Light") : (ru() ? "Тёмная" : "Dark");
+  $("laneSel").innerHTML = Object.entries(LANE_NAME).map(([k, v]) => `<option value="${k}">${v[ru() ? 1 : 0]}</option>`).join("");
+  $("fateSel").innerHTML = Object.entries(D.fates).map(([k, f]) => `<option value="${k}" ${k === "S3" ? "selected" : ""}>${k} · ${L(f.name)}</option>`).join("");
+  renderDb(); renderFates(); renderVariants(); renderGenome();
 }
 
-function axes(ctx, W, H, xMax, yMax, xLabel) {
-  const Lp = 44, B = 30, T = 10, R = 10;
-  ctx.clearRect(0, 0, W, H);
-  ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "12px system-ui";
-  ctx.beginPath(); ctx.moveTo(Lp, T); ctx.lineTo(Lp, H - B); ctx.lineTo(W - R, H - B); ctx.stroke();
-  const X = (x) => Lp + x / xMax * (W - Lp - R), Y = (y) => H - B - y / yMax * (H - B - T);
-  for (let x = 0; x <= xMax; x += xMax > 40 ? 10 : 5) ctx.fillText(String(x), X(x) - 6, H - 12);
-  for (let k = 0; k <= 4; k++) { const y = yMax * k / 4; ctx.fillText((+y.toFixed(2)).toString(), 4, Y(y) + 4); }
-  ctx.fillText(xLabel, W - 60, H - 12);
-  return { X, Y };
+// ---------------- Геном: паспорт, состояние, иерархия, опыт ----------------
+function renderGenome() {
+  const s = D.summary;
+  const rows = genome ? [
+    [ru() ? "Объект" : "Object", ru() ? "Участок A58 у Флиссингена, 400 м, 11.12.2010" : "A58 section near Vlissingen, 400 m, 11 Dec 2010"],
+    [ru() ? "Генов в геноме" : "Genes in genome", `<b>${s.total}</b> (${ru() ? "из них в модели жизни" : "used in life model"}: ${s.in_model})`],
+    [ru() ? "Данные / норма / подобрано / выбрано / неизвестно" : "Data / norm / fitted / chosen / unknown",
+      ["data", "norm", "fitted", "chosen", "unknown"].map((k) => `<span class="st ${k}">${s.by_status[k] || 0}</span>`).join(" ")],
+    [ru() ? "Сталь: задумано / воплощено" : "Steel: planned / embodied", "8 % / <b>4 %</b> " + (ru() ? "(больше не смешивается на заводе)" : "(more would not mix in the plant)")],
+    [ru() ? "Воплощён" : "Embodied", embodied ? (ru() ? "да" : "yes") : (ru() ? "нет" : "no")],
+    [ru() ? "Судьба" : "Fate", embodied ? (ru() ? "активирована" : "activated") : (ru() ? "не активирована" : "not activated")],
+  ] : [[ru() ? "Геном" : "Genome", ru() ? "ещё не создан — нажмите «Создать геном из паспорта»" : "not created yet — press “Create genome from passport”"]];
+  $("passport").innerHTML = rows.map(([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join("");
+  renderState();
+  const levels = ru() ? ["клетка 1 м", "полоса", "участок 400 м", "автострада A58", "сеть автострад Rijkswaterstaat", "порты Зеландии, логистика", "планета (битум, CO₂)"]
+                      : ["cell 1 m", "lane", "section 400 m", "motorway A58", "Rijkswaterstaat motorway network", "Zeeland ports, logistics", "planet (bitumen, CO₂)"];
+  $("hier").innerHTML = levels.map((x) => `<span>${x}</span>`).join(" → ");
+  $("exp").innerHTML = experience.length ? experience.map((e) => `<div>${e}</div>`).join("") : `<span class="muted">${ru() ? "Опыта пока нет: судьба не активирована." : "No experience yet: fate is not activated."}</span>`;
 }
 
-function drawCurves(id, column, threshold, yMax) {
-  const cv = $(id), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  const { X, Y } = axes(ctx, W, H, 35, yMax, lang === "ru" ? "годы" : "years");
-  ctx.setLineDash([5, 4]); ctx.strokeStyle = css("--bad"); ctx.beginPath(); ctx.moveTo(X(0), Y(threshold)); ctx.lineTo(X(35), Y(threshold)); ctx.stroke(); ctx.setLineDash([]);
+function renderState() {
+  const lane = $("laneSel").value, fate = D.fates[$("fateSel").value].lanes[lane];
+  if (!embodied) { $("state").innerHTML = `<p class="muted">${ru() ? "До воплощения у генома нет судьбы." : "Before embodiment the genome has no fate."}</p>`; return; }
+  const p = fate.curve[Math.min(playIdx, fate.curve.length - 1)] || [0, 0, 0];
+  const g = (v, c) => `<div class="gauge"><div style="width:${Math.min(100, v * 100)}%;background:var(${c})"></div></div>`;
+  $("state").innerHTML = `<p><span class="big">${p[0].toFixed(1)}</span> ${ru() ? "лет" : "years"}</p>
+    <p>${ru() ? "Потеря жёсткости мастики" : "Mastic stiffness loss"}: <b>${(p[1] * 100).toFixed(0)} %</b></p>${g(p[1], "--chosen")}
+    <p>${ru() ? "Потеря камней (выкрашивание)" : "Stone loss (ravelling)"}: <b>${(p[2] * 100).toFixed(1)} %</b> / ${(D.thresholds.resurfacing * 100).toFixed(0)} %</p>${g(p[2] / D.thresholds.resurfacing, "--unknown")}`;
+}
+
+$("createBtn").onclick = () => {
+  genome = true; embodied = false; experience = []; playIdx = 0; clearInterval(playTimer);
+  $("embodyBtn").disabled = false; renderGenome();
+};
+$("embodyBtn").onclick = () => {
+  embodied = true; $("embodyBtn").disabled = true; playIdx = 0;
+  const lane = $("laneSel").value, key = $("fateSel").value, fate = D.fates[key].lanes[lane];
+  experience = [ru() ? "0,0 г · воплощение: укладка 11.12.2010, сталь 4 %, судьба активирована" : "0.0 y · embodiment: laid 11 Dec 2010, steel 4 %, fate activated"];
+  const events = fate.history.map(([m, e]) => [m / 12, e]);
+  let ei = 0;
+  clearInterval(playTimer);
+  playTimer = setInterval(() => {
+    const p = fate.curve[playIdx];
+    if (!p) { clearInterval(playTimer); return; }
+    while (ei < events.length && events[ei][0] <= p[0]) {
+      const [y, e] = events[ei++];
+      const txt = e === "heating" ? (ru() ? "прогрев до 85 °C" : "heating to 85 °C") : (ru() ? "конец жизни слоя → перекладка" : "end of layer life → resurfacing");
+      experience.unshift(`${y.toFixed(1)} ${ru() ? "г" : "y"} · ${txt}`);
+    }
+    if (Math.floor(p[0]) > Math.floor((fate.curve[playIdx - 1] || [0])[0])) experience.unshift(`${Math.floor(p[0])} ${ru() ? "г · ещё одна зима" : "y · another winter"}`);
+    playIdx++; renderGenome();
+  }, 60);
+};
+["laneSel", "fateSel"].forEach((id) => $(id).addEventListener("change", () => { if (embodied) $("embodyBtn").disabled = false, embodied = false, experience = []; renderGenome(); }));
+
+// ---------------- База генов ----------------
+function renderDb() {
+  const s = D.summary, order = ["data", "norm", "fitted", "chosen", "unknown"];
+  $("statusBar").innerHTML = order.map((k) => `<div style="width:${(s.by_status[k] || 0) / s.total * 100}%;background:var(--${k})"></div>`).join("");
+  $("statusLegend").innerHTML = order.map((k) => `<span><span class="sw" style="background:var(--${k})"></span>${STATUS[k][ru() ? 1 : 0]}: ${s.by_status[k] || 0}</span>`).join("") +
+    `<span>${ru() ? "всего" : "total"}: <b>${s.total}</b> · ${ru() ? "в модели" : "in model"}: <b>${s.in_model}</b></span>`;
+  const fam = $("famSel").value || "", st = $("stSel").value || "";
+  $("famSel").innerHTML = `<option value="">${ru() ? "все семейства" : "all families"}</option>` +
+    Object.entries(D.families).map(([k, v]) => `<option value="${k}" ${k === fam ? "selected" : ""}>${v[ru() ? 0 : 1]}</option>`).join("");
+  $("stSel").innerHTML = `<option value="">${ru() ? "все статусы" : "all statuses"}</option>` +
+    order.map((k) => `<option value="${k}" ${k === st ? "selected" : ""}>${STATUS[k][ru() ? 1 : 0]}</option>`).join("");
+  const only = $("modelOnly").checked;
+  const rows = D.genes.filter((g) => (!fam || g.family === fam) && (!st || g.status === st) && (!only || g.model));
+  $("genes").innerHTML = `<tr><th></th><th>${ru() ? "Ген" : "Gene"}</th><th>${ru() ? "Значение" : "Value"}</th><th>${ru() ? "Статус" : "Status"}</th><th>${ru() ? "Источник" : "Source"}</th><th>${ru() ? "Модель" : "Model"}</th></tr>` +
+    rows.map((g) => `<tr><td class="mono">${g.id}</td><td>${ru() ? g.ru : g.en}</td><td class="mono">${g.value === null ? "—" : g.value} ${g.unit || ""}</td>` +
+      `<td><span class="st ${g.status}">${STATUS[g.status][ru() ? 1 : 0]}</span></td><td class="mono">${g.source ? g.source + (g.where ? ", " + g.where : "") : "—"}</td><td>${g.model ? "●" : ""}</td></tr>`).join("");
+  $("srcNote").innerHTML = (ru() ? "<b>Источники:</b> " : "<b>Sources:</b> ") + Object.entries(D.sources).map(([k, v]) => `<b>${k}</b> — ${v}`).join("<br>");
+}
+["famSel", "stSel", "modelOnly"].forEach((id) => $(id).addEventListener("change", renderDb));
+
+// ---------------- Судьбы ----------------
+function chart(id, lane) {
+  const cv = $(id), ctx = cv.getContext("2d"), W = cv.width, H = cv.height, Lp = 44, B = 28, Tp = 10, R = 10;
+  const xMax = 40, yMax = 0.25;
+  ctx.clearRect(0, 0, W, H); ctx.strokeStyle = css("--line"); ctx.fillStyle = css("--muted"); ctx.font = "12px system-ui";
+  ctx.beginPath(); ctx.moveTo(Lp, Tp); ctx.lineTo(Lp, H - B); ctx.lineTo(W - R, H - B); ctx.stroke();
+  const X = (x) => Lp + x / xMax * (W - Lp - R), Y = (y) => H - B - y / yMax * (H - B - Tp);
+  for (let x = 0; x <= xMax; x += 5) ctx.fillText(String(x), X(x) - 6, H - 10);
+  for (let k = 0; k <= 5; k++) ctx.fillText((yMax * k / 5 * 100).toFixed(0) + "%", 4, Y(yMax * k / 5) + 4);
+  ctx.setLineDash([5, 4]); ctx.strokeStyle = css("--unknown"); ctx.beginPath(); ctx.moveTo(X(0), Y(D.thresholds.resurfacing)); ctx.lineTo(X(xMax), Y(D.thresholds.resurfacing)); ctx.stroke(); ctx.setLineDash([]);
   Object.entries(D.fates).forEach(([k, f]) => {
-    ctx.strokeStyle = css(FATE_COLORS[k]); ctx.lineWidth = 2; ctx.beginPath();
-    f.curve.forEach((p, i) => { const x = X(Math.min(p[0], 35)), y = Y(Math.min(p[column], yMax)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+    ctx.strokeStyle = css(FATE_COL[k]); ctx.lineWidth = 2; ctx.beginPath();
+    f.lanes[lane].curve.forEach((p, i) => { const x = X(Math.min(p[0], xMax)), y = Y(Math.min(p[2], yMax)); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
     ctx.stroke(); ctx.lineWidth = 1;
   });
 }
-
-function drawNetwork() {
-  $("netButtons").innerHTML = Object.entries(D.fates).map(([k, f]) =>
-    `<button class="${k === netKey ? "on" : ""}" data-k="${k}"><span class="sw" style="background:var(${FATE_COLORS[k]})"></span>${k}</button>`).join("");
-  $("netButtons").querySelectorAll("button").forEach((b) => b.onclick = () => { netKey = b.dataset.k; drawNetwork(); });
-  const net = D.network[netKey], cv = $("netChart"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  const yMax = Math.max(...Object.values(D.network).map((n) => n.peak));
-  const { X, Y } = axes(ctx, W, H, 50, yMax, lang === "ru" ? "год" : "year");
-  ctx.fillStyle = css(FATE_COLORS[netKey]);
-  net.per_year.forEach((v, year) => { if (v) ctx.fillRect(X(year) + 1, Y(v), X(1) - X(0) - 2, Y(0) - Y(v)); });
-  $("netNote").innerHTML = lang === "ru"
-    ? `${netKey} · ${L(D.fates[netKey].name)}: всего перекладок ${net.total}, пик ${net.peak} из 200 участков в одном году.`
-    : `${netKey} · ${L(D.fates[netKey].name)}: ${net.total} resurfacings in total, peak ${net.peak} of 200 sections in a single year.`;
+function renderFates() {
+  $("fateLegend").innerHTML = Object.entries(D.fates).map(([k, f]) => `<span><span class="sw" style="background:var(${FATE_COL[k]})"></span>${k} · ${L(f.name)}</span>`).join("");
+  chart("chartR", "right"); chart("chartL", "left");
+  const h = ru() ? ["Судьба", "Полоса", "Срок слоя, лет", "Прогревов", "50 лет: перекладок", "50 лет: прогревов", "Закрытие на прогревы за 50 лет: старая / новая машина, ч"]
+                 : ["Fate", "Lane", "Layer life, years", "Heatings", "50 y: resurfacings", "50 y: heatings", "Closure for heatings over 50 y: old / new machine, h"];
+  let rows = "";
+  Object.entries(D.fates).forEach(([k, f]) => Object.entries(f.lanes).forEach(([lane, v]) => {
+    rows += `<tr><td><span class="sw" style="background:var(${FATE_COL[k]})"></span>${k} · ${L(f.name)}</td><td>${LANE_NAME[lane][ru() ? 1 : 0]}</td><td class="big">${v.years}</td><td>${v.heatings}</td><td>${v.over50.resurfacings}</td><td>${v.over50.heatings}</td><td>${v.closure.heating_old_h} / ${v.closure.heating_new_h}</td></tr>`;
+  }));
+  $("fateTable").innerHTML = `<tr>${h.map((x) => `<th>${x}</th>`).join("")}</tr>` + rows;
+  // Карта клеток
+  const map = D.fates.S1.lanes.right.stones_map, cv = $("mapCanvas"), ctx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const max = Math.max(...map);
+  map.forEach((v, i) => { const s = v / max; ctx.fillStyle = `rgba(224,100,100,${0.12 + 0.88 * s})`; ctx.fillRect(i / map.length * W, 0, W / map.length + 0.5, H); });
 }
 
-$("langBtn").onclick = () => { lang = lang === "en" ? "ru" : "en"; localStorage.setItem("lt-lang", lang); render(); };
-$("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("lt-theme", theme); render(); };
-render();
+// ---------------- Варианты ----------------
+function laneCells(o) { return `${o.right} / ${o.left}`; }
+function renderVariants() {
+  const fk = Object.keys(D.fates), head = `<tr><th></th>${fk.map((k) => `<th>${k}</th>`).join("")}</tr>`;
+  const note = ru() ? "правая / левая" : "right / left";
+  $("steelTable").innerHTML = head + Object.entries(D.steel_table).map(([s, row]) =>
+    `<tr><td>${s} %${s === "4" ? (ru() ? " (A58)" : " (A58)") : ""}</td>${fk.map((k) => `<td class="mono">${laneCells(row[k])}</td>`).join("")}</tr>`).join("") + `<tr><td colspan="5" class="note">${note}</td></tr>`;
+  $("ageTable").innerHTML = head + Object.entries(D.ageing_table).map(([s, row]) =>
+    `<tr><td>${s}${s === "0.5" ? (ru() ? " (в модели)" : " (in model)") : ""}</td>${fk.map((k) => `<td class="mono">${laneCells(row[k])}</td>`).join("")}</tr>`).join("") + `<tr><td colspan="5" class="note">${note}</td></tr>`;
+  $("tempTable").innerHTML = `<tr><th>°C</th><th>${note}</th></tr>` + Object.entries(D.temp_table).map(([tc, o]) => `<tr><td>${tc}</td><td class="mono">${laneCells(o)}</td></tr>`).join("");
+}
+
+$("langBtn").onclick = () => { lang = ru() ? "en" : "ru"; localStorage.setItem("lt-lang", lang); renderStatic(); };
+$("themeBtn").onclick = () => { theme = theme === "dark" ? "light" : "dark"; localStorage.setItem("lt-theme", theme); renderStatic(); };
+renderStatic();
 </script>
 </body>
 </html>
