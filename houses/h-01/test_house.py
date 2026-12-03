@@ -124,6 +124,14 @@ class Embodiment(unittest.TestCase):
             self.assertIn((int(c["2.5"]), int(c["2.6"])), embody.NDSS_GIA)
 
 
+class Page(unittest.TestCase):
+    def test_links_to_the_platform_germ_and_digital_dna(self):
+        with open(os.path.join(HERE, "index.html"), encoding="utf-8") as f:
+            html = f.read()
+        self.assertIn("Что такое зачаток и цифровая ДНК|What the germ and digital DNA are", html)
+        self.assertIn("https://portal.living-things.org/platform/?lang=", html)
+
+
 class PortalGraph(unittest.TestCase):
     def test_portal_accepts_the_graph(self):
         node = shutil.which("node")

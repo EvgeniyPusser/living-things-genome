@@ -15,6 +15,7 @@
   body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
   header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); display:flex; gap:12px; align-items:center; padding:10px 24px; flex-wrap:wrap; }
   header b { flex:1; }
+  header a { color:var(--muted); text-decoration:none; font-size:14px; }
   button, select { background:var(--panel); color:var(--text); border:1px solid var(--line); border-radius:4px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
   button.primary { background:#2c5a38; border-color:#3b7a4b; color:#fff; }
   button:disabled { opacity:.45; cursor:default; }
@@ -58,6 +59,7 @@
 <body>
 <header>
   <b>Living Things · Cloud DNA</b>
+  <a id="platformLink" data-t="platform"></a>
   <button id="langBtn"></button><button id="themeBtn"></button>
 </header>
 <main>
@@ -173,6 +175,7 @@ const ru = () => lang === "ru";
 const L = (o) => (o && typeof o === "object" ? o[lang] : o);
 
 const T = {
+  platform: ["What the germ and digital DNA are", "Что такое зачаток и цифровая ДНК"],
   title: ["Genome of the A58 self-healing asphalt section", "Геном самозаживляющегося участка A58"],
   subtitle: ["Cloud DNA built from real sources: Liu's thesis (TU Delft), Rijkswaterstaat norms and reports. Every gene shows where its number comes from.", "Cloud DNA, построенный из реальных источников: диссертация Лю (TU Delft), нормы и отчёты Rijkswaterstaat. У каждого гена видно, откуда число."],
   genomeH: ["Genome and embodiment", "Геном и воплощение"],
@@ -223,6 +226,7 @@ function renderStatic() {
   root.lang = lang; root.dataset.theme = theme;
   document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = t(el.dataset.t); });
   $("langBtn").textContent = ru() ? "English" : "Русский";
+  $("platformLink").href = "https://portal.living-things.org/platform/?lang=" + (ru() ? "ru" : "en") + "#s4";
   $("themeBtn").textContent = theme === "dark" ? (ru() ? "Светлая" : "Light") : (ru() ? "Тёмная" : "Dark");
   $("laneSel").innerHTML = Object.entries(LANE_NAME).map(([k, v]) => `<option value="${k}">${v[ru() ? 1 : 0]}</option>`).join("");
   $("fateSel").innerHTML = Object.entries(D.fates).map(([k, f]) => `<option value="${k}" ${k === "S3" ? "selected" : ""}>${k} · ${L(f.name)}</option>`).join("");

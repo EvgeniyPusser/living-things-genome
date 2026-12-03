@@ -61,6 +61,7 @@
 <header>
   <b>Living Things · <span data-t="Геном дома|House genome"></span></b>
   <a href="../../roads/a58/" data-t="Геном дороги A58|Road genome A58"></a>
+  <a id="platformLink" data-t="Что такое зачаток и цифровая ДНК|What the germ and digital DNA are"></a>
   <button id="lang">Русский</button>
   <button id="theme">Light</button>
 </header>
@@ -157,6 +158,7 @@ function renderStatic() {
   document.querySelectorAll("[data-t]").forEach(el => { const [ru, en] = el.dataset.t.split("|"); el.textContent = t(ru, en); });
   document.documentElement.lang = RU ? "ru" : "en";
   $("lang").textContent = RU ? "English" : "Русский";
+  $("platformLink").href = "https://portal.living-things.org/platform/?lang=" + (RU ? "ru" : "en") + "#s4";
   $("theme").textContent = THEME === "dark" ? t("Светлая", "Light") : t("Тёмная", "Dark");
   const p = D.passport;
   $("intro").innerHTML = t(
